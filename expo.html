@@ -97,39 +97,44 @@
   .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
   .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.35); border-radius: 4px; }
   .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  /* --- Mobile --- */
+  @media (max-width: 640px) {
+    h1.text-display { font-size: 28px; line-height: 36px; }
+    header button { white-space: nowrap; }
+  }
 </style>
 </head>
 <body class="min-h-screen pb-20 selection:bg-foundry-purple/30">
 
 <!-- Foundry top bar -->
 <header class="fixed top-0 w-full bg-foundry-bg/85 backdrop-blur border-b border-foundry-border z-50">
-  <div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <img src="assets/foundry_logo_white.svg" alt="Microsoft Foundry" class="h-7 w-7" />
-      <span class="material-symbols-outlined text-[22px] glow-purple text-foundry-purple rounded-lg">auto_awesome</span>
-      <div class="flex items-baseline gap-2">
-        <span class="font-segoe font-semibold text-[15px] text-foundry-ink">Azure AI Foundry</span>
-        <span class="text-foundry-muted text-[13px]">/</span>
-        <span class="font-segoe text-[13px] text-foundry-muted">NatureLM-Idun-5-MoE</span>
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <img src="assets/foundry_logo_white.svg" alt="Microsoft Foundry" class="h-7 w-7 shrink-0" />
+      <span class="material-symbols-outlined text-[22px] glow-purple text-foundry-purple rounded-lg hidden sm:inline-block">auto_awesome</span>
+      <div class="flex items-baseline gap-2 min-w-0">
+        <span class="font-segoe font-semibold text-[14px] sm:text-[15px] text-foundry-ink truncate">Azure AI Foundry</span>
+        <span class="hidden sm:inline text-foundry-muted text-[13px]">/</span>
+        <span class="hidden sm:inline font-segoe text-[13px] text-foundry-muted">NatureLM-Idun-5-MoE</span>
       </div>
     </div>
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 sm:gap-3">
       <div id="mode-mount" class="mr-1"></div>
       <div id="kiosk-mount" class="mr-1"></div>
-      <button class="font-segoe text-[13px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='/playground.html'">
-        <span class="material-symbols-outlined text-[16px] align-middle">chat</span> Playground
+      <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='playground.html'">
+        <span class="material-symbols-outlined text-[16px] align-middle">chat</span><span class="hidden sm:inline"> Playground</span>
       </button>
-      <button class="font-segoe text-[13px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='/diff.html'">
-        <span class="material-symbols-outlined text-[16px] align-middle">compare</span> Trace Diff
+      <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='diff.html'">
+        <span class="material-symbols-outlined text-[16px] align-middle">compare</span><span class="hidden sm:inline"> Trace Diff</span>
       </button>
     </div>
   </div>
 </header>
 
-<main class="grid-bg min-h-screen pt-24 max-w-[1440px] mx-auto px-6">
+<main class="grid-bg min-h-screen pt-20 sm:pt-24 max-w-[1440px] mx-auto px-4 sm:px-6">
 
   <!-- HERO -->
-  <section class="relative overflow-hidden rounded-xl border border-foundry-border bg-foundry-surface paper-shadow expo-hero-glow px-8 py-10 mb-8">
+  <section class="relative overflow-hidden rounded-xl border border-foundry-border bg-foundry-surface paper-shadow expo-hero-glow px-5 py-6 sm:px-8 sm:py-10 mb-6 sm:mb-8">
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
       <div>
         <div class="chip text-foundry-purple mb-3 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">emoji_events</span> BOOTH SHOWCASE</div>
@@ -164,7 +169,7 @@
 
   <!-- STAGE -->
   <section class="bg-foundry-surface border border-foundry-border rounded-lg paper-shadow flex flex-col overflow-hidden">
-    <div class="p-5 border-b border-foundry-border flex items-center justify-between">
+    <div class="p-5 border-b border-foundry-border flex flex-wrap items-center justify-between gap-2">
       <div>
         <h2 class="font-foundry text-title text-foundry-ink">Live Stage</h2>
         <p class="font-segoe text-[13px] text-foundry-muted">Agent-Trajectory in Echtzeit</p>

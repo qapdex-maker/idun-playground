@@ -111,28 +111,34 @@
   .purple-ring:focus { outline: none; box-shadow: 0 0 0 2px rgba(139,92,246,0.5); }
   .cap-card { border: 1px solid var(--border); background: var(--surface-2); }
   .cap-card:hover { border-color: var(--accent-purple); box-shadow: 0 0 0 1px rgba(139,92,246,0.4); }
+  /* --- Mobile --- */
+  @media (max-width: 640px) {
+    h1.text-display { font-size: 28px; line-height: 36px; }
+    .terminal-bg { min-height: 340px; }
+    header button { white-space: nowrap; }
+  }
 </style>
 </head>
 <body class="min-h-screen pb-24 selection:bg-foundry-purple/30">
 <!-- Foundry top bar -->
 <header class="fixed top-0 w-full bg-foundry-bg/85 backdrop-blur border-b border-foundry-border z-50">
-  <div class="max-w-[1440px] mx-auto px-6 h-16 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <img src="assets/foundry_logo_white.svg" alt="Microsoft Foundry" class="h-7 w-7" />
-      <span class="material-symbols-outlined text-[22px] glow-purple text-foundry-purple rounded-lg">auto_awesome</span>
-      <div class="flex items-baseline gap-2">
-        <span class="font-segoe font-semibold text-[15px] text-foundry-ink">Azure AI Foundry</span>
-        <span class="text-foundry-muted text-[13px]">/</span>
-        <span class="font-segoe text-[13px] text-foundry-muted">NatureLM-Idun-5-MoE</span>
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <img src="assets/foundry_logo_white.svg" alt="Microsoft Foundry" class="h-7 w-7 shrink-0" />
+      <span class="material-symbols-outlined text-[22px] glow-purple text-foundry-purple rounded-lg hidden sm:inline-block">auto_awesome</span>
+      <div class="flex items-baseline gap-2 min-w-0">
+        <span class="font-segoe font-semibold text-[14px] sm:text-[15px] text-foundry-ink truncate">Azure AI Foundry</span>
+        <span class="hidden sm:inline text-foundry-muted text-[13px]">/</span>
+        <span class="hidden sm:inline font-segoe text-[13px] text-foundry-muted">NatureLM-Idun-5-MoE</span>
       </div>
     </div>
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-2 sm:gap-4">
       <div class="flex items-center gap-2">
-        <button class="font-segoe text-[13px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='/expo.html'">
-          <span class="material-symbols-outlined text-[16px] align-middle">emoji_events</span> Expo
+        <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='expo.html'">
+          <span class="material-symbols-outlined text-[16px] align-middle">emoji_events</span><span class="hidden sm:inline"> Expo</span>
         </button>
-        <button class="font-segoe text-[13px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='/diff.html'">
-          <span class="material-symbols-outlined text-[16px] align-middle">compare</span> Trace Diff
+        <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='diff.html'">
+          <span class="material-symbols-outlined text-[16px] align-middle">compare</span><span class="hidden sm:inline"> Trace Diff</span>
         </button>
         <button id="theme-toggle" class="material-symbols-outlined text-[22px] text-foundry-muted hover:text-foundry-purple cursor-pointer">light_mode</button>
         <div id="mode-mount" class="ml-1"></div>
@@ -141,13 +147,13 @@
   </div>
 </header>
 
-<main class="grid-bg min-h-screen pt-24 max-w-[1440px] mx-auto px-6">
-  <div class="flex items-end justify-between mb-6">
+<main class="grid-bg min-h-screen pt-20 sm:pt-24 max-w-[1440px] mx-auto px-4 sm:px-6">
+  <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
     <div>
       <h1 class="font-foundry text-display text-foundry-ink">Agent Playground</h1>
       <p class="font-segoe text-foundry-muted text-body mt-1">Live-Thread gegen den <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> Agent · Azure AI Foundry</p>
     </div>
-    <div class="text-right">
+    <div class="text-right hidden sm:block">
       <div class="chip text-foundry-muted">PROJECT</div>
       <div class="font-mono text-[13px] text-foundry-ink">&lt;your-project&gt;</div>
     </div>
@@ -208,12 +214,12 @@
 
     <!-- CENTER: Playground thread -->
     <section class="lg:col-span-6 bg-foundry-surface border border-foundry-border rounded-lg paper-shadow flex flex-col overflow-hidden">
-      <div class="p-5 border-b border-foundry-border flex items-center justify-between">
+      <div class="p-5 border-b border-foundry-border flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-foundry text-title text-foundry-ink">Prompt Lab</h2>
           <p class="font-segoe text-[13px] text-foundry-muted">Thread gegen das Routing-Backend</p>
         </div>
-        <select id="model" class="font-segoe text-[13px] border border-foundry-border rounded px-3 py-2 bg-foundry-surface-2 text-foundry-ink focus:border-foundry-purple purple-ring outline-none">
+        <select id="model" class="font-segoe text-[13px] w-full sm:w-auto border border-foundry-border rounded px-3 py-2 bg-foundry-surface-2 text-foundry-ink focus:border-foundry-purple purple-ring outline-none">
           <option value="foundry:NatureLM-Idun-5-MoE">foundry:NatureLM-Idun-5-MoE</option>
           <option value="aoai:gpt-4o">aoai:gpt-4o (Azure OpenAI)</option>
           <option value="cloudflare:dynamic/Idun-Instruct-VL-BitNet">cloudflare:dynamic/Idun-Instruct-VL-BitNet</option>
@@ -223,9 +229,9 @@
       <div class="p-5 flex-grow flex flex-col gap-4 min-h-[420px]">
         <div class="flex flex-wrap gap-2" id="examples"></div>
         <textarea id="prompt" rows="4" class="font-segoe text-body w-full border border-foundry-border rounded p-4 bg-foundry-surface-2 text-foundry-ink resize-none focus:border-foundry-purple purple-ring outline-none" placeholder="Prompt eingeben…"></textarea>
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="status" class="font-segoe text-[13px] text-foundry-muted">Bereit.</span>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <button id="export-btn" class="hidden bg-foundry-surface-2 border border-foundry-border text-foundry-muted px-5 py-2.5 rounded font-segoe text-[13px] font-semibold flex items-center gap-2 hover:border-foundry-purple hover:text-foundry-purple transition-colors">
               <span class="material-symbols-outlined text-[18px]">download</span>
               <span>Export</span>
