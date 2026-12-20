@@ -471,7 +471,7 @@
           if (stepCount > 0) TraceViz.markDone(traceEl, stepCount - 1, ev.step);
           TraceViz.markRunning(traceEl, ev.step);
           stepCount++;
-          statusEl.textContent = `Agent arbeitet… (${stepCount} Schritt${stepCount > 1 ? 'e' : ''})`;
+          statusEl.textContent = window.__t(`Agent arbeitet… (${stepCount} Schritt${stepCount > 1 ? 'e' : ''})`, `Agent working… (${stepCount} step${stepCount > 1 ? 's' : ''})`);
         } else if (ev.type === 'done') {
           if (Array.isArray(ev.steps) && ev.steps.length) {
             // Full authoritative render of the final trace (no missed steps).
@@ -502,18 +502,18 @@
     if (busy) return;
     const model = document.getElementById('model').value;
     const prompt = document.getElementById('prompt').value.trim();
-    if (!prompt) { statusEl.textContent = "Bitte einen Prompt eingeben."; return; }
-    busy = true; sendBtn.disabled = true; sendIcon.textContent="hourglass_top"; sendLabel.textContent="Denkt…";
-    statusEl.innerHTML = '<span class="spinner inline-block align-middle mr-2"></span>Anfrage an ' + model + ' …';
+    if (!prompt) { statusEl.textContent = window.__t("Bitte einen Prompt eingeben.", "Please enter a prompt."); return; }
+    busy = true; sendBtn.disabled = true; sendIcon.textContent="hourglass_top"; sendLabel.textContent=window.__t("Denkt…", "Thinking…");
+    statusEl.innerHTML = '<span class="spinner inline-block align-middle mr-2"></span>' + window.__t("Anfrage an ", "Request to ") + model + ' …';
     answerEl.textContent = "";
-    traceEl.innerHTML = '<div class="text-[12px] text-foundry-muted italic">Agent denkt… (Schritte erscheinen live)</div>';
+    traceEl.innerHTML = '<div class="text-[12px] text-foundry-muted italic">' + window.__t("Agent denkt… (Schritte erscheinen live)", "Agent thinking… (steps appear live)") + '</div>';
     logEvent(`EVENT: prompt -> ${model} (${prompt.slice(0,48)}${prompt.length>48?'…':''})`, "event");
     const t0 = performance.now();
     try {
       // Prefer streaming; fall back to plain /api/chat if the router has no SSE route
       await streamPrompt(prompt, model);
       const ms = Math.round(performance.now() - t0);
-      statusEl.textContent = "Antwort (Stream) von " + model + " in " + ms + " ms.";
+      statusEl.textContent = window.__t("Antwort (Stream) von " + model + " in " + ms + " ms.", "Streamed answer from " + model + " in " + ms + " ms.");
       latencyEl.textContent = ms + " ms";
       logEvent(`OK: ${model} -> stream (${ms} ms)`, "ok");
       hideRetry();
@@ -529,14 +529,14 @@
           if (typeof msg === "object" && msg !== null) msg = JSON.stringify(msg);
           if (!msg) msg = "Unbekannt (HTTP " + resp.status + ")";
           answerEl.textContent = "Fehler " + resp.status + ": " + msg;
-          statusEl.textContent = "Backend meldet " + resp.status + " in " + ms + " ms.";
+          statusEl.textContent = window.__t("Backend meldet " + resp.status + " in " + ms + " ms.", "Backend returned " + resp.status + " in " + ms + " ms.");
           logEvent(`ERR: ${model} -> HTTP ${resp.status} (${ms} ms) ${msg}`, "error");
           if (resp.status === 400 || resp.status === 429) { logEvent(`WARN: transient ${resp.status} from Foundry — retry recommended.`, "warn"); showRetry(); }
         } else {
           const data = await resp.json();
           answerEl.textContent = (data.choices && data.choices[0] && data.choices[0].message.content) || JSON.stringify(data);
           if (Array.isArray(data.steps)) renderTrace(data.steps);
-          statusEl.textContent = "Antwort von " + model + " in " + ms + " ms.";
+          statusEl.textContent = window.__t("Antwort von " + model + " in " + ms + " ms.", "Answer from " + model + " in " + ms + " ms.");
           latencyEl.textContent = ms + " ms";
           logEvent(`OK: ${model} -> HTTP 200 (${ms} ms)`, "ok");
           hideRetry();
@@ -544,11 +544,11 @@
         }
       } catch (e) {
         answerEl.textContent = "Verbindungsfehler: " + e.message;
-        statusEl.textContent = "Router nicht erreichbar?";
+        statusEl.textContent = window.__t("Router nicht erreichbar?", "Router unreachable?");
         logEvent(`ERR: ${model} -> ${e.message}`, "error");
       }
     }
-    busy = false; sendBtn.disabled = false; sendIcon.textContent="send"; sendLabel.textContent="Senden";
+    busy = false; sendBtn.disabled = false; sendIcon.textContent="send"; sendLabel.textContent=window.__t("Senden", "Send");
   }
   sendBtn.onclick = sendPrompt;
 
@@ -568,7 +568,7 @@
         row.innerHTML = `<span class="material-symbols-outlined text-[18px] text-foundry-purple">database</span>
           <div><div class="font-segoe text-[13px] text-foundry-ink">${p.title || p.name}</div><div class="text-[11px] text-foundry-muted">${p.count} prompts · ${p.name}</div></div>`;
         row.onclick = async () => {
-          statusEl.textContent = `Lade Pack ${p.name} …`;
+          statusEl.textContent = window.__t(`Lade Pack ${p.name} …`, `Loading pack ${p.name} …`);
           logEvent(`EVENT: pack -> ${p.name}`, "event");
           try {
             const r = await fetch('/api/run', { method:'POST', headers:{'Content-Type':'application/json'},
@@ -579,13 +579,13 @@
               answerEl.textContent = (d.choices[0].message.content || '');
               if (Array.isArray(d.steps)) renderTrace(d.steps);
               exportBtn.classList.remove('hidden');
-              statusEl.textContent = `Pack ${p.name} geladen.`;
+              statusEl.textContent = window.__t(`Pack ${p.name} geladen.`, `Pack ${p.name} loaded.`);
               logEvent(`OK: pack ${p.name} -> ${d.steps ? d.steps.length : 0} steps`, "ok");
             } else {
-              statusEl.textContent = "Pack-Fehler: " + (d.error || r.status);
+              statusEl.textContent = window.__t("Pack-Fehler: ", "Pack error: ") + (d.error || r.status);
               logEvent(`ERR: pack ${p.name} -> ${d.error || r.status}`, "error");
             }
-          } catch (e) { statusEl.textContent = "Pack-Verbindungsfehler: " + e.message; }
+          } catch (e) { statusEl.textContent = window.__t("Pack-Verbindungsfehler: ", "Pack connection error: ") + e.message; }
         };
         packList.appendChild(row);
       });

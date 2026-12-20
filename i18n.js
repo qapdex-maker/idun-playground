@@ -26,6 +26,11 @@
     return document.documentElement.lang === 'de' ? 'de' : 'en';
   }
 
+  // Simple pair helper for dynamic messages set later by page scripts.
+  window.__t = function (de, en) {
+    return document.documentElement.lang === 'en' ? en : de;
+  };
+
   function init() {
     var btn = document.getElementById('langBtn');
     if (btn) {
