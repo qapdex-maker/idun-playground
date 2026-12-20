@@ -1,0 +1,5 @@
+{
+  "generated": "2026-12-20",
+  "providers": 17,
+  "markdown": "| Provider | Transport | Streaming | Tools | Vision | JSON mode | Declared | Live |\n|---|---|---|---|---|---|---|---|\n| `azure` | azure | ✓ | — | — | ✓ | ✓ | ? |\n| `openai` | openai | ✓ | ✓ | ✓ | ✓ | ✓ | ? |\n| `anthropic` | anthropic | — | ✓ | ✓ | — | ✓ | ? |\n| `groq` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `openrouter` | openai | ✓ | ✓ | ✓ | ✓ | ✓ | ? |\n| `together` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `deepseek` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `mistral` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `gemini` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `xai` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `nous` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `hf` | openai | ✓ | ✓ | ✓ | ✓ | ✓ | ? |\n| `ollama` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `local` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `perplexity` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `fireworks` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |\n| `novita` | openai | ✓ | ✓ | ✓ | ✓ | — | ? |"
+}

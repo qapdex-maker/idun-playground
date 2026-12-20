@@ -83,8 +83,8 @@
       <div class="dc" id="d-c"></div>
     </div>
     <footer><span data-de="Idun ist tenant-agnostisch — self-host " data-en="Idun is tenant-agnostic — self-host ">Idun is tenant-agnostic — self-host </span><a class="il" href="https://github.com/qapdex-maker/idun-sdk">idun-sdk</a><span data-de=" mit deiner eigenen Azure-AI-Foundry-Ressource. " data-en=" with your own Azure AI Foundry resource. "> with your own Azure AI Foundry resource. </span><code>idun matrix --docs DIR --questions FILE</code>.</footer>
-    <h2 style="font-family:Orbitron,monospace;margin-top:40px;color:var(--cyan);letter-spacing:1px" data-de="IDUN SDK · 17-ANBIETER-LIVE-MATRIX" data-en="IDUN SDK · 17-PROVIDER LIVE MATRIX">IDUN SDK · 17-PROVIDER LIVE MATRIX</h2>
-    <div class="sub" style="margin-bottom:10px" data-de="Fähigkeits- und Live-Verifikationsstatus aus dem idun-SDK-Registry (kein Netzwerkaufruf). Deklariert = vom Maintainer per Smoke-Test geprüft; Live = letzter echter Aufruf von diesem Gerät." data-en="Capability + live-verification state from the idun SDK registry (no network call). Declared = maintainer smoke-tested; Live = last real call from this machine.">Capability + live-verification state from the idun SDK registry (no network call). Declared = maintainer smoke-tested; Live = last real call from this machine.</div>
+    <h2 style="font-family:Orbitron,monospace;margin-top:40px;color:var(--cyan);letter-spacing:1px" data-de="IDUN SDK · 17-ANBIETER-REGISTRY-MATRIX (STATISCH)" data-en="IDUN SDK · 17-PROVIDER REGISTRY MATRIX (STATIC)">IDUN SDK · 17-PROVIDER REGISTRY MATRIX (STATIC)</h2>
+    <div class="sub" style="margin-bottom:10px" data-de="Fähigkeits- und Verifikationsstatus aus dem idun-SDK-Registry (statischer Snapshot vom 20.12.2026, kein Netzwerkaufruf). Deklariert = vom Maintainer per Smoke-Test geprüft; Live = letzter auf dem Build-Computer erfasster Aufruf (dieser Snapshot: keine Live-Calls)." data-en="Capability and verification state from the idun SDK registry (static snapshot from 2026-12-20, no network call). Declared = maintainer smoke-tested; Live = last call recorded on the build machine (this snapshot: no live calls).">Capability and verification state from the idun SDK registry (static snapshot from 2026-12-20, no network call). Declared = maintainer smoke-tested; Live = last call recorded on the build machine (this snapshot: no live calls).</div>
     <div class="matrix" id="sdk-matrix" style="overflow:auto" data-de="lädt…" data-en="loading…">loading…</div>
   </div>
   <script>
@@ -137,7 +137,7 @@
         });
         return h+'</table>';
       }
-      fetch('/api/sdk-matrix').then(function(r){return r.json();}).then(function(d){
+      fetch('sdk_matrix.json').then(function(r){return r.json();}).then(function(d){
         document.getElementById('sdk-matrix').innerHTML = mdTableToHtml(d.markdown || '');
       }).catch(function(e){ document.getElementById('sdk-matrix').textContent='Failed: '+e.message; });
     })();
