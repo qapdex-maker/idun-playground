@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Azure AI Foundry — NatureLM-Idun-5-MoE Playground</title>
+<title data-de="Azure AI Foundry — NatureLM-Idun-5-MoE Spielplatz" data-en="Azure AI Foundry — NatureLM-Idun-5-MoE Playground">Azure AI Foundry — NatureLM-Idun-5-MoE Playground</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;450&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="mode-toggle.css"/>
@@ -118,6 +118,7 @@
     header button { white-space: nowrap; }
   }
 </style>
+<link rel="stylesheet" href="lang.css"/>
 </head>
 <body class="min-h-screen pb-24 selection:bg-foundry-purple/30">
 <!-- Foundry top bar -->
@@ -141,20 +142,22 @@
           <span class="material-symbols-outlined text-[16px] align-middle">compare</span><span class="hidden sm:inline"> Trace Diff</span>
         </button>
         <button id="theme-toggle" class="material-symbols-outlined text-[22px] text-foundry-muted hover:text-foundry-purple cursor-pointer">light_mode</button>
+        <button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">EN</button>
         <div id="mode-mount" class="ml-1"></div>
         <div id="kiosk-mount" class="ml-1"></div>
       </div>
+  </div>
   </div>
 </header>
 
 <main class="grid-bg min-h-screen pt-20 sm:pt-24 max-w-[1440px] mx-auto px-4 sm:px-6">
   <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
     <div>
-      <h1 class="font-foundry text-display text-foundry-ink">Agent Playground</h1>
-      <p class="font-segoe text-foundry-muted text-body mt-1">Live-Thread gegen den <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> Agent · Azure AI Foundry</p>
+      <h1 class="font-foundry text-display text-foundry-ink" data-de="Agent-Spielplatz" data-en="Agent Playground">Agent Playground</h1>
+      <p class="font-segoe text-foundry-muted text-body mt-1" data-de="Live-Thread gegen den NatureLM-Idun-5-MoE Agent · Azure AI Foundry" data-en="Live thread against the NatureLM-Idun-5-MoE agent · Azure AI Foundry">Live-Thread gegen den <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> Agent · Azure AI Foundry</p>
     </div>
     <div class="text-right hidden sm:block">
-      <div class="chip text-foundry-muted">PROJECT</div>
+      <div class="chip text-foundry-muted" data-de="PROJEKT" data-en="PROJECT">PROJECT</div>
       <div class="font-mono text-[13px] text-foundry-ink">&lt;your-project&gt;</div>
     </div>
   </div>
@@ -169,45 +172,45 @@
           </div>
           <div>
             <div class="font-segoe font-semibold text-[15px] text-foundry-ink">NatureLM-Idun-5-MoE</div>
-            <div class="chip text-foundry-muted">Agent Service · v11</div>
+            <div class="chip text-foundry-muted" data-de="Agent-Service · v11" data-en="Agent Service · v11">Agent Service · v11</div>
           </div>
         </div>
         <dl class="text-[13px] space-y-2 mt-3">
-          <div class="flex justify-between"><dt class="text-foundry-muted">Resource</dt><dd class="font-mono text-foundry-ink">&lt;your-resource&gt;</dd></div>
-          <div class="flex justify-between"><dt class="text-foundry-muted">Model (via router)</dt><dd class="font-mono text-foundry-ink">gpt-5.4-2026-03-05</dd></div>
-          <div class="flex justify-between"><dt class="text-foundry-muted">Auth</dt><dd class="font-segoe text-foundry-success">Entra Bearer</dd></div>
-          <div class="flex justify-between"><dt class="text-foundry-muted">Scope</dt><dd class="font-mono text-foundry-ink">ai.azure.com/.default</dd></div>
+          <div class="flex justify-between"><dt class="text-foundry-muted" data-de="Ressource" data-en="Resource">Resource</dt><dd class="font-mono text-foundry-ink">&lt;your-resource&gt;</dd></div>
+          <div class="flex justify-between"><dt class="text-foundry-muted" data-de="Modell (über Router)" data-en="Model (via router)">Model (via router)</dt><dd class="font-mono text-foundry-ink">gpt-5.4-2026-03-05</dd></div>
+          <div class="flex justify-between"><dt class="text-foundry-muted" data-de="Auth" data-en="Auth">Auth</dt><dd class="font-segoe text-foundry-success">Entra Bearer</dd></div>
+          <div class="flex justify-between"><dt class="text-foundry-muted" data-de="Scope" data-en="Scope">Scope</dt><dd class="font-mono text-foundry-ink">ai.azure.com/.default</dd></div>
         </dl>
       </div>
 
       <div class="bg-foundry-surface border border-foundry-border rounded-lg paper-shadow p-5">
-        <div class="chip text-foundry-muted mb-3">AGENT CAPABILITIES</div>
+        <div class="chip text-foundry-muted mb-3" data-de="AGENT-FÄHIGKEITEN" data-en="AGENT CAPABILITIES">AGENT CAPABILITIES</div>
         <div class="space-y-2">
           <div class="cap-card flex items-center gap-3 p-2 rounded">
             <span class="material-symbols-outlined text-[18px] text-foundry-blue">public</span>
-            <div><div class="font-segoe text-[13px] text-foundry-ink">web_search</div><div class="text-[11px] text-foundry-muted">Live web grounding</div></div>
+            <div><div class="font-segoe text-[13px] text-foundry-ink">web_search</div><div class="text-[11px] text-foundry-muted" data-de="Live-Web-Anchoring" data-en="Live web grounding">Live web grounding</div></div>
           </div>
           <div class="cap-card flex items-center gap-3 p-2 rounded">
             <span class="material-symbols-outlined text-[18px] text-foundry-purple">psychology</span>
-            <div><div class="font-segoe text-[13px] text-foundry-ink">memory_search</div><div class="text-[11px] text-foundry-muted">Session memory</div></div>
+            <div><div class="font-segoe text-[13px] text-foundry-ink">memory_search</div><div class="text-[11px] text-foundry-muted" data-de="Session-Gedächtnis" data-en="Session memory">Session memory</div></div>
           </div>
         </div>
-        <div class="mt-3 text-[11px] text-foundry-muted leading-relaxed">Request-Shape: <code class="font-mono text-foundry-ink">{"model":"model-router","input":"…"}</code></div>
+        <div class="mt-3 text-[11px] text-foundry-muted leading-relaxed"><span data-de="Request-Form:" data-en="Request-Shape:">Request-Shape:</span> <code class="font-mono text-foundry-ink">{"model":"model-router","input":"…"}</code></div>
       </div>
 
       <div class="bg-foundry-surface border border-foundry-border rounded-lg paper-shadow p-5">
-        <div class="chip text-foundry-muted mb-3">PROMPT PACKS</div>
+        <div class="chip text-foundry-muted mb-3" data-de="PROMPT-PACKS" data-en="PROMPT PACKS">PROMPT PACKS</div>
         <div id="pack-list" class="space-y-2"></div>
-        <div class="mt-3 text-[11px] text-foundry-muted leading-relaxed">Bundled packs via <code class="font-mono text-foundry-ink">/api/packs</code></div>
+        <div class="mt-3 text-[11px] text-foundry-muted leading-relaxed"><span data-de="Gebündelte Packs über" data-en="Bundled packs via">Bundled packs via</span> <code class="font-mono text-foundry-ink">/api/packs</code></div>
       </div>
 
       <div class="bg-foundry-surface border border-foundry-border rounded-lg paper-shadow p-5">
-        <div class="chip text-foundry-muted mb-3">BACKEND STATUS</div>
-        <div class="mb-3"><span id="mode-badge" class="chip text-amber-300 border border-amber-300/40">DEMO MODE</span></div>
+        <div class="chip text-foundry-muted mb-3" data-de="BACKEND-STATUS" data-en="BACKEND STATUS">BACKEND STATUS</div>
+        <div class="mb-3"><span id="mode-badge" class="chip text-amber-300 border border-amber-300/40" data-de="DEMO-MODUS" data-en="DEMO MODE">DEMO MODE</span></div>
         <div id="backend-list" class="space-y-2"></div>
         <div class="mt-4 pt-3 border-t border-foundry-border flex flex-col gap-1">
-          <div class="flex justify-between text-[12px]"><span class="text-foundry-muted">ROUTER UPTIME</span><span id="router-uptime" class="font-mono font-semibold text-foundry-purple">0:00:00</span></div>
-          <div class="flex justify-between text-[12px]"><span class="text-foundry-muted">LAST CALL</span><span id="last-latency" class="font-mono font-semibold text-foundry-ink">—</span></div>
+          <div class="flex justify-between text-[12px]"><span class="text-foundry-muted" data-de="ROUTER-UPTIME" data-en="ROUTER UPTIME">ROUTER UPTIME</span><span id="router-uptime" class="font-mono font-semibold text-foundry-purple">0:00:00</span></div>
+          <div class="flex justify-between text-[12px]"><span class="text-foundry-muted" data-de="LETZTER-AUFRUF" data-en="LAST CALL">LAST CALL</span><span id="last-latency" class="font-mono font-semibold text-foundry-ink">—</span></div>
         </div>
       </div>
     </aside>
@@ -216,8 +219,8 @@
     <section class="lg:col-span-6 bg-foundry-surface border border-foundry-border rounded-lg paper-shadow flex flex-col overflow-hidden">
       <div class="p-5 border-b border-foundry-border flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="font-foundry text-title text-foundry-ink">Prompt Lab</h2>
-          <p class="font-segoe text-[13px] text-foundry-muted">Thread gegen das Routing-Backend</p>
+          <h2 class="font-foundry text-title text-foundry-ink" data-de="Prompt-Labor" data-en="Prompt Lab">Prompt Lab</h2>
+          <p class="font-segoe text-[13px] text-foundry-muted" data-de="Thread gegen das Routing-Backend" data-en="Thread against the routing backend">Thread gegen das Routing-Backend</p>
         </div>
         <select id="model" class="font-segoe text-[13px] w-full sm:w-auto border border-foundry-border rounded px-3 py-2 bg-foundry-surface-2 text-foundry-ink focus:border-foundry-purple purple-ring outline-none">
           <option value="foundry:NatureLM-Idun-5-MoE">foundry:NatureLM-Idun-5-MoE</option>
@@ -228,21 +231,21 @@
 
       <div class="p-5 flex-grow flex flex-col gap-4 min-h-[420px]">
         <div class="flex flex-wrap gap-2" id="examples"></div>
-        <textarea id="prompt" rows="4" class="font-segoe text-body w-full border border-foundry-border rounded p-4 bg-foundry-surface-2 text-foundry-ink resize-none focus:border-foundry-purple purple-ring outline-none" placeholder="Prompt eingeben…"></textarea>
+        <textarea id="prompt" rows="4" class="font-segoe text-body w-full border border-foundry-border rounded p-4 bg-foundry-surface-2 text-foundry-ink resize-none focus:border-foundry-purple purple-ring outline-none" placeholder="Prompt eingeben…" data-ph-de="Prompt eingeben…" data-ph-en="Enter prompt…"></textarea>
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="status" class="font-segoe text-[13px] text-foundry-muted">Bereit.</span>
+          <span id="status" class="font-segoe text-[13px] text-foundry-muted" data-de="Bereit." data-en="Ready.">Bereit.</span>
           <div class="flex flex-wrap items-center gap-2">
             <button id="export-btn" class="hidden bg-foundry-surface-2 border border-foundry-border text-foundry-muted px-5 py-2.5 rounded font-segoe text-[13px] font-semibold flex items-center gap-2 hover:border-foundry-purple hover:text-foundry-purple transition-colors">
               <span class="material-symbols-outlined text-[18px]">download</span>
-              <span>Export</span>
+              <span data-de="Export" data-en="Export">Export</span>
             </button>
             <button id="retry" class="hidden bg-foundry-surface-2 border border-foundry-purple text-foundry-purple px-5 py-2.5 rounded font-segoe text-[13px] font-semibold flex items-center gap-2 hover:bg-foundry-purple/10 transition-colors">
               <span class="material-symbols-outlined text-[18px]">refresh</span>
-              <span>Erneut versuchen</span>
+              <span data-de="Erneut versuchen" data-en="Retry">Erneut versuchen</span>
             </button>
             <button id="send" class="btn-foundry px-6 py-2.5 rounded font-segoe text-[13px] font-semibold flex items-center gap-2 transition-all disabled:opacity-50">
               <span id="send-icon" class="material-symbols-outlined text-[18px]">send</span>
-              <span id="send-label">Senden</span>
+              <span id="send-label" data-de="Senden" data-en="Send">Senden</span>
             </button>
           </div>
         </div>
@@ -253,7 +256,7 @@
             <div id="trace" class="space-y-2 max-h-[320px] overflow-y-auto custom-scrollbar"></div>
           </div>
           <div>
-            <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">chat</span> ANTWORT</div>
+            <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">chat</span> <span data-de="ANTWORT" data-en="ANSWER">ANTWORT</span></div>
             <div id="answer" class="font-segoe text-body text-foundry-ink whitespace-pre-wrap bg-foundry-surface-2 border border-foundry-border rounded p-4 min-h-[120px] max-h-[480px] overflow-y-auto custom-scrollbar"></div>
           </div>
         </div>
@@ -632,5 +635,6 @@
     } catch (e) { statusEl.textContent = "Export-Verbindungsfehler: " + e.message; }
   };
  </script>
+  <script src="i18n.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Idun — Neon Agent Console (Demo)</title>
+  <title data-de="Idun — Neon-Agent-Konsole (Demo)" data-en="Idun — Neon Agent Console (Demo)">Idun — Neon Agent Console (Demo)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -153,6 +153,7 @@
     .material-symbols-outlined{font-family:"Material Symbols Outlined"; font-size:18px; line-height:1; font-weight:400; font-style:normal;}
   </style>
   <link rel="stylesheet" href="trace-viz.css" />
+  <link rel="stylesheet" href="lang.css" />
 </head>
 <body>
   <div class="sky"><div class="sun"></div><div class="grid"></div></div>
@@ -160,6 +161,7 @@
   <div class="scan"></div>
 
   <div class="wrap">
+    <div class="langbar"><button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">DE</button></div>
     <div class="badge"><span class="dot"></span> IDUN · DEMO CONSOLE</div>
     <a class="badge ignite" href="https://ignite.microsoft.com/" target="_blank" rel="noopener">
       <svg class="mslogo" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
@@ -171,7 +173,7 @@
       IGNITE 2026 RECAP · SAN FRANCISCO · NOV 17–20
     </a>
     <h1>IDUN-40</h1>
-    <div class="sub">Recorded agent trajectories of the Idun agent on Azure AI Foundry — rendered live on the neon console. Pick a trace, watch it reason and call tools. No account needed.</div>
+    <div class="sub" data-de="Aufgezeichnete Agent-Trajektorien des Idun-Agents auf Azure AI Foundry — live in der Neon-Konsole dargestellt. Wähle eine Spur, beobachte, wie sie nachdenkt und Tools aufruft. Kein Konto nötig." data-en="Recorded agent trajectories of the Idun agent on Azure AI Foundry — rendered live on the neon console. Pick a trace, watch it reason and call tools. No account needed.">Recorded agent trajectories of the Idun agent on Azure AI Foundry — rendered live on the neon console. Pick a trace, watch it reason and call tools. No account needed.</div>
 
     <div class="device">
       <div class="dev-top">
@@ -186,11 +188,11 @@
     </div>
 
     <div class="controls">
-      <label class="lbl" for="trace">DEMO TRACE:</label>
+      <label class="lbl" for="trace" data-de="DEMO-SPUR:" data-en="DEMO TRACE:">DEMO TRACE:</label>
       <select id="trace"></select>
     </div>
 
-    <footer>Idun is tenant-agnostic — for live calls, self-host with <a class="il" href="https://github.com/qapdex-maker/idun-playground">idun-playground</a> and supply your own Azure AI Foundry resource. These traces are recorded replays, not live output.</footer>
+    <footer><span data-de="Idun ist tenant-agnostisch — für Live-Aufrufe self-host mit " data-en="Idun is tenant-agnostic — for live calls, self-host with ">Idun is tenant-agnostic — for live calls, self-host with </span><a class="il" href="https://github.com/qapdex-maker/idun-playground">idun-playground</a><span data-de=" und stelle deine eigene Azure-AI-Foundry-Ressource bereit. Diese Spuren sind aufgezeichnete Replays, keine Live-Ausgaben." data-en=" and supply your own Azure AI Foundry resource. These traces are recorded replays, not live output."> and supply your own Azure AI Foundry resource. These traces are recorded replays, not live output.</span></footer>
   </div>
 
   <script src="trace-viz.js"></script>
@@ -235,5 +237,6 @@
         .catch(function(e){ viz.innerHTML='<div class="err">Failed to load traces.json: '+e.message+'</div>'; });
     })();
   </script>
+  <script src="i18n.js"></script>
 </body>
 </html>

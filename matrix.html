@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Idun Matrix — Doc × Question (Demo)</title>
+  <title data-de="Idun Matrix — Doc × Frage (Demo)" data-en="Idun Matrix — Doc × Question (Demo)">Idun Matrix — Doc × Question (Demo)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -65,14 +65,16 @@
     footer{margin-top:34px; text-align:center; color:var(--muted); font-family:"JetBrains Mono",monospace; font-size:12px}
     a.il{color:var(--cyan); text-decoration:none}
   </style>
+  <link rel="stylesheet" href="lang.css" />
 </head>
 <body>
   <div class="sky"><div class="sun"></div><div class="grid"></div></div>
   <div class="scan"></div>
   <div class="wrap">
+    <div class="langbar"><button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">DE</button></div>
     <div class="badge"><span class="dot"></span> IDUN · MATRIX CONSOLE</div>
     <h1>IDUN MATRIX</h1>
-    <div class="sub">Doc × Question pivot — every cell is an Idun answer with source citation. Recorded demo (no account needed). GREEN = answered + cited, RED = contradiction, GRAY = no info.</div>
+    <div class="sub" data-de="Doc-×-Fragen-Pivot — jede Zelle ist eine Idun-Antwort mit Quellenangabe. Aufgezeichnete Demo (kein Konto nötig). GRÜN = beantwortet + belegt, ROT = Widerspruch, GRAU = keine Info." data-en="Doc × Question pivot — every cell is an Idun answer with source citation. Recorded demo (no account needed). GREEN = answered + cited, RED = contradiction, GRAY = no info.">Doc × Question pivot — every cell is an Idun answer with source citation. Recorded demo (no account needed). GREEN = answered + cited, RED = contradiction, GRAY = no info.</div>
     <div class="matrix" id="matrix"></div>
     <div class="detail" id="detail">
       <div class="dh" id="d-h"></div>
@@ -80,10 +82,10 @@
       <div class="da" id="d-a"></div>
       <div class="dc" id="d-c"></div>
     </div>
-    <footer>Idun is tenant-agnostic — self-host <a class="il" href="https://github.com/qapdex-maker/idun-sdk">idun-sdk</a> with your own Azure AI Foundry resource. <code>idun matrix --docs DIR --questions FILE</code>.</footer>
-    <h2 style="font-family:Orbitron,monospace;margin-top:40px;color:var(--cyan);letter-spacing:1px">IDUN SDK · 17-PROVIDER LIVE MATRIX</h2>
-    <div class="sub" style="margin-bottom:10px">Capability + live-verification state from the idun SDK registry (no network call). Declared = maintainer smoke-tested; Live = last real call from this machine.</div>
-    <div class="matrix" id="sdk-matrix" style="overflow:auto">loading…</div>
+    <footer><span data-de="Idun ist tenant-agnostisch — self-host " data-en="Idun is tenant-agnostic — self-host ">Idun is tenant-agnostic — self-host </span><a class="il" href="https://github.com/qapdex-maker/idun-sdk">idun-sdk</a><span data-de=" mit deiner eigenen Azure-AI-Foundry-Ressource. " data-en=" with your own Azure AI Foundry resource. "> with your own Azure AI Foundry resource. </span><code>idun matrix --docs DIR --questions FILE</code>.</footer>
+    <h2 style="font-family:Orbitron,monospace;margin-top:40px;color:var(--cyan);letter-spacing:1px" data-de="IDUN SDK · 17-ANBIETER-LIVE-MATRIX" data-en="IDUN SDK · 17-PROVIDER LIVE MATRIX">IDUN SDK · 17-PROVIDER LIVE MATRIX</h2>
+    <div class="sub" style="margin-bottom:10px" data-de="Fähigkeits- und Live-Verifikationsstatus aus dem idun-SDK-Registry (kein Netzwerkaufruf). Deklariert = vom Maintainer per Smoke-Test geprüft; Live = letzter echter Aufruf von diesem Gerät." data-en="Capability + live-verification state from the idun SDK registry (no network call). Declared = maintainer smoke-tested; Live = last real call from this machine.">Capability + live-verification state from the idun SDK registry (no network call). Declared = maintainer smoke-tested; Live = last real call from this machine.</div>
+    <div class="matrix" id="sdk-matrix" style="overflow:auto" data-de="lädt…" data-en="loading…">loading…</div>
   </div>
   <script>
     (function(){
@@ -140,5 +142,6 @@
       }).catch(function(e){ document.getElementById('sdk-matrix').textContent='Failed: '+e.message; });
     })();
   </script>
+  <script src="i18n.js"></script>
 </body>
 </html>

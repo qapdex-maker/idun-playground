@@ -1,0 +1,6 @@
+.langbar{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+.lang-toggle{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:#e9d8ff;
+  background:rgba(13,2,26,.65);border:1px solid rgba(45,226,230,.45);border-radius:999px;
+  padding:7px 12px;cursor:pointer;transition:border-color .12s,background .12s,transform .12s}
+.lang-toggle:hover{border-color:#2de2e6;background:rgba(45,226,230,.12);transform:translateY(-1px)}
+.lang-toggle:focus-visible{outline:2px solid #2de2e6;outline-offset:3px}

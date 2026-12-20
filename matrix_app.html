@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Idun Matrix — PocketPal Bridge</title>
+  <title data-de="Idun Matrix — PocketPal-Brücke" data-en="Idun Matrix — PocketPal Bridge">Idun Matrix — PocketPal Bridge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -57,35 +57,37 @@
     footer{margin-top:24px; text-align:center; color:var(--muted); font-family:"JetBrains Mono",monospace; font-size:11px}
     a.il{color:var(--cyan); text-decoration:none}
   </style>
+  <link rel="stylesheet" href="lang.css" />
 </head>
 <body>
   <div class="sky"><div class="sun"></div><div class="grid"></div></div>
   <div class="scan"></div>
   <div class="wrap">
+    <div class="langbar"><button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">DE</button></div>
     <div class="badge"><span class="dot"></span> IDUN · MATRIX BRIDGE</div>
     <h1>IDUN MATRIX</h1>
-    <div class="sub">PocketPal-style bridge: upload documents (txt/md/pdf), ask questions, get a Doc × Question matrix. Tenant-agnostic — point it at your own Azure AI Foundry resource, or run the demo with no account.</div>
+    <div class="sub" data-de="PocketPal-artige Brücke: Dokumente hochladen (txt/md/pdf), Fragen stellen und eine Doc-×-Fragen-Matrix erhalten. Tenant-agnostisch — verweise auf deine eigene Azure-AI-Foundry-Ressource oder starte die Demo ohne Konto." data-en="PocketPal-style bridge: upload documents (txt/md/pdf), ask questions, get a Doc × Question matrix. Tenant-agnostic — point it at your own Azure AI Foundry resource, or run the demo with no account.">PocketPal-style bridge: upload documents (txt/md/pdf), ask questions, get a Doc × Question matrix. Tenant-agnostic — point it at your own Azure AI Foundry resource, or run the demo with no account.</div>
 
     <div class="panel">
-      <label>DOCUMENTS (txt / md / pdf)</label>
+      <label data-de="DOKUMENTE (txt / md / pdf)" data-en="DOCUMENTS (txt / md / pdf)">DOCUMENTS (txt / md / pdf)</label>
       <input type="file" id="file" multiple accept=".txt,.md,.pdf" />
-      <div id="files">none loaded</div>
+      <div id="files" data-de="keine geladen" data-en="none loaded">none loaded</div>
 
-      <label>QUESTIONS (one per line)</label>
+      <label data-de="FRAGEN (pro Zeile)" data-en="QUESTIONS (one per line)">QUESTIONS (one per line)</label>
       <textarea id="questions" rows="4">What is the recyclate quota?
 Is takeback / return service offered?
 Does it disclose the Tier-2/3 supplier chain?</textarea>
 
-      <label>YOUR FOUNDRY RESOURCE (tenant-agnostic — leave blank for demo)</label>
+      <label data-de="DEINE FOUNDRY-RESOURCE (tenant-agnostisch — für Demo leer lassen)" data-en="YOUR FOUNDRY RESOURCE (tenant-agnostic — leave blank for demo)">YOUR FOUNDRY RESOURCE (tenant-agnostic — leave blank for demo)</label>
       <div class="row">
         <input type="text" id="endpoint" placeholder="https://YOUR-RESOURCE.services.ai.azure.com" />
       </div>
       <div class="row">
-        <input type="text" id="token" placeholder="Foundry token (or leave blank for demo)" />
+        <input type="text" id="token" placeholder="Foundry token (or leave blank for demo)" data-ph-de="Foundry-Token (oder für Demo leer lassen)" data-ph-en="Foundry token (or leave blank for demo)" />
       </div>
 
       <div class="row" style="margin-top:10px">
-        <button id="run">▶ BUILD MATRIX</button>
+        <button id="run" data-de="▶ MATRIX BAUEN" data-en="▶ BUILD MATRIX">▶ BUILD MATRIX</button>
         <button class="ghost" id="demo">DEMO</button>
       </div>
     </div>
@@ -98,7 +100,7 @@ Does it disclose the Tier-2/3 supplier chain?</textarea>
       <div class="dc" id="d-c"></div>
     </div>
 
-    <footer>Idun Matrix Bridge — <a class="il" href="https://github.com/qapdex-maker/idun-sdk">idun-sdk</a> + local <code>matrix_server.py</code>. Self-host, supply your own resource.</footer>
+    <footer><span data-de="Idun Matrix Bridge — " data-en="Idun Matrix Bridge — ">Idun Matrix Bridge — </span><a class="il" href="https://github.com/qapdex-maker/idun-sdk">idun-sdk</a><span data-de=" + lokal " data-en=" + local "> + local </span><code>matrix_server.py</code><span data-de=". Self-host, stelle deine eigene Ressource bereit." data-en=". Self-host, supply your own resource.">. Self-host, supply your own resource.</span></footer>
   </div>
 
   <script>
@@ -162,5 +164,6 @@ Does it disclose the Tier-2/3 supplier chain?</textarea>
         .catch(function(e){document.getElementById('matrix').innerHTML='<div class="err">Bridge error: '+e.message+'</div>';});
     });
   </script>
+  <script src="i18n.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Idun — Microsoft Ignite 2026 Recap</title>
+  <title data-de="Idun — Microsoft Ignite 2026 Zusammenfassung" data-en="Idun — Microsoft Ignite 2026 Recap">Idun — Microsoft Ignite 2026 Recap</title>
   <meta name="description" content="Idun (NatureLM-Idun-5-MoE) at Microsoft Ignite 2026 — post-event recap: what we showed, current status, and links." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,12 +89,14 @@
     a.il{color:var(--cyan); text-decoration:none} a.il:hover{text-decoration:underline}
     @media(max-width:640px){.paper .cols{grid-template-columns:1fr} .paper{padding:26px 22px}}
   </style>
+<link rel="stylesheet" href="lang.css"/>
 </head>
 <body>
   <div class="sky"><div class="grid"></div></div>
   <div class="scan"></div>
 
   <div class="wrap">
+    <div class="langbar"><button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">DE</button></div>
     <div class="badge"><span class="dot"></span> IDUN · AZURE AI FOUNDRY AGENT</div>
     <a class="badge ignite" href="https://ignite.microsoft.com/" target="_blank" rel="noopener">
       <svg class="mslogo" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
@@ -107,17 +109,17 @@
     </a>
 
     <h1>IDUN IGNITE</h1>
-    <p class="sub">A neon-outrun agent console meets a research paper. We brought the
+    <p class="sub" data-de="Eine Neon-Outrun-Agent-Konsole trifft einen Forschungspaper. Wir brachten den NatureLM-Idun-5-MoE-Agent zu Microsoft Ignite 2026 — hier ist der Post-Event-Recap: was wir gezeigt haben und wo es steht." data-en="A neon-outrun agent console meets a research paper. We brought the NatureLM-Idun-5-MoE agent to Microsoft Ignite 2026 — here is the post-event recap: what we showed and where things stand.">A neon-outrun agent console meets a research paper. We brought the
       NatureLM-Idun-5-MoE agent to Microsoft Ignite 2026 — here is the
       post-event recap: what we showed and where things stand.</p>
 
     <!-- PAPER CARD -->
     <article class="paper">
       <div class="kicker">Microsoft Ignite 2026 · San Francisco</div>
-      <h2>Idun — an Azure AI Foundry Agent Service for Research</h2>
+      <h2 data-de="Idun — ein Azure AI Foundry Agent Service für Forschung" data-en="Idun — an Azure AI Foundry Agent Service for Research">Idun — an Azure AI Foundry Agent Service for Research</h2>
       <hr class="rule" />
 
-      <p class="abstract"><strong>Abstract.</strong> Idun is a stdlib-only client and CLI for the
+      <p class="abstract" data-de="<strong>Abstract.</strong> Idun ist ein Client + CLI ohne Standardbibliotheks-Abhängigkeiten für den NatureLM-Idun-5-MoE-Agent auf Azure AI Foundry. Der Agent wird über das OpenAI-Responses-Protokoll exponiert, mit einer Retro-Neon-Konsole, einem MCP-Server und einer tenant-agnostischen Web-Playground. Auf Ignite haben wir das Projekt end-to-end vorgeführt: vom Foundry-Agent bis zu einem Power-Platform-Connector, der es erlaubt, den Agenten aus Power Automate herauszuführen. Diese Seite ist der Post-Event-Recap — was wir gezeigt haben und wo es steht." data-en="<strong>Abstract.</strong> Idun is a stdlib-only client and CLI for the NatureLM-Idun-5-MoE agent hosted on Azure AI Foundry. It exposes the agent over the OpenAI responses protocol, ships a retro neon console, an MCP server, and a tenant-agnostic web playground. At Ignite we presented the project end-to-end: from the Foundry agent to a Power Platform connector that lets anyone call the agent from Power Automate. This page is the post-event recap — what we showed and where things stand."><strong>Abstract.</strong> Idun is a stdlib-only client and CLI for the
         NatureLM-Idun-5-MoE agent hosted on Azure AI Foundry. It exposes the agent over the OpenAI
         responses protocol, ships a retro neon console, an MCP server, and a tenant-agnostic web
         playground. At Ignite we presented the project end-to-end: from the Foundry agent to a
@@ -126,32 +128,42 @@
 
       <div class="cols">
         <div>
-          <h3>What we showed</h3>
-          <ul>
-            <li><strong>idun-sdk</strong> (v1.0.35) — client + CLI, 17-provider registry, retro console, MCP.</li>
+          <h3 data-de="Was wir gezeigt haben" data-en="What we showed">What we showed</h3>
+          <ul data-de="<li><strong>idun-sdk</strong> (v1.0.35) — Client + CLI, Registry mit 17 Anbietern, Retro-Konsole, MCP.</li>
+            <li><strong>NatureLM-Idun-5-MoE</strong> — der Foundry-Agent, an einen Router gebunden.</li>
+            <li><strong>idun-playground</strong> — Live-Trajectory-Replay, kein Konto nötig.</li>
+            <li><strong>Power-Platform-Connector</strong> — Einreichung als unabhängiger Publisher (PR #4249) pausiert: Azure-RBAC <code>agents/write</code> nicht vorhanden.</li>" data-en="<li><strong>idun-sdk</strong> (v1.0.35) — client + CLI, 17-provider registry, retro console, MCP.</li>
             <li><strong>NatureLM-Idun-5-MoE</strong> — the Foundry agent, bound to a model-router.</li>
             <li><strong>idun-playground</strong> — live trajectory replay, no account needed.</li>
-            <li><strong>Power Platform connector</strong> — independent-publisher submission (PR #4249) paused: Azure RBAC <code>agents/write</code> not in place.</li>
-          </ul>
+            <li><strong>Power Platform connector</strong> — independent-publisher submission (PR #4249) paused: Azure RBAC <code>agents/write</code> not in place.</li>"><li><strong>idun-sdk</strong> (v1.0.35) — client + CLI, 17-provider registry, retro console, MCP.</li>
+            <li><strong>NatureLM-Idun-5-MoE</strong> — the Foundry agent, bound to a model-router.</li>
+            <li><strong>idun-playground</strong> — live trajectory replay, no account needed.</li>
+            <li><strong>Power Platform connector</strong> — independent-publisher submission (PR #4249) paused: Azure RBAC <code>agents/write</code> not in place.</li></ul>
         </div>
         <div>
-          <h3>Where &amp; when</h3>
-          <ul>
-            <li><strong>Event:</strong> Microsoft Ignite 2026</li>
+          <h3 data-de="Wo &amp; wann" data-en="Where &amp; when">Where &amp; when</h3>
+          <ul data-de="<li><strong>Event:</strong> Microsoft Ignite 2026</li>
+            <li><strong>Ort:</strong> Moscone Center, San Francisco, CA</li>
+            <li><strong>Daten:</strong> 17.–20. November 2026</li>
+            <li><strong>Status:</strong> Event abgeschlossen (20. November 2026) · Seite aktualisiert am 20. Dezember 2026</li>" data-en="<li><strong>Event:</strong> Microsoft Ignite 2026</li>
             <li><strong>Location:</strong> Moscone Center, San Francisco, CA</li>
             <li><strong>Dates:</strong> November 17–20, 2026</li>
-            <li><strong>Status:</strong> event completed (November 20, 2026) · page updated December 20, 2026</li>
-          </ul>
+            <li><strong>Status:</strong> event completed (November 20, 2026) · page updated December 20, 2026</li>"><li><strong>Event:</strong> Microsoft Ignite 2026</li>
+            <li><strong>Location:</strong> Moscone Center, San Francisco, CA</li>
+            <li><strong>Dates:</strong> November 17–20, 2026</li>
+            <li><strong>Status:</strong> event completed (November 20, 2026) · page updated December 20, 2026</li></ul>
         </div>
       </div>
 
       <hr class="rule thin" />
-      <h3>Since Ignite — current status</h3>
-      <ul>
-        <li><strong>idun-sdk v1.0.35</strong> is published on PyPI and GitHub, with the offline suite green (387 tests).</li>
+      <h3 data-de="Seit Ignite — aktueller Stand" data-en="Since Ignite — current status">Since Ignite — current status</h3>
+      <ul data-de="<li><strong>idun-sdk v1.0.35</strong> ist auf PyPI und GitHub veröffentlicht, mit grünem Offline-Suite (387 Tests).</li>
+        <li><strong>idun-playground</strong> ist im Demo-Modus live — kein Konto nötig; der Live-Modus nutzt deine eigene Azure-AI-Foundry-Ressource.</li>
+        <li><strong>Power-Platform-Connector</strong> bleibt pausiert (Azure-RBAC <code>agents/write</code> nicht vorhanden).</li>" data-en="<li><strong>idun-sdk v1.0.35</strong> is published on PyPI and GitHub, with the offline suite green (387 tests).</li>
         <li><strong>idun-playground</strong> is live in demo mode — no account needed; live mode uses your own Azure AI Foundry resource.</li>
-        <li><strong>Power Platform connector</strong> remains paused (Azure RBAC <code>agents/write</code> not in place).</li>
-      </ul>
+        <li><strong>Power Platform connector</strong> remains paused (Azure RBAC <code>agents/write</code> not in place).</li>"><li><strong>idun-sdk v1.0.35</strong> is published on PyPI and GitHub, with the offline suite green (387 tests).</li>
+        <li><strong>idun-playground</strong> is live in demo mode — no account needed; live mode uses your own Azure AI Foundry resource.</li>
+        <li><strong>Power Platform connector</strong> remains paused (Azure RBAC <code>agents/write</code> not in place).</li></ul>
 
       <div class="meta">
         <span class="tag live">SDK v1.0.35</span>
@@ -163,13 +175,14 @@
 
       <div class="cta">
         <a class="primary" href="https://ignite.microsoft.com/" target="_blank" rel="noopener">Ignite 2026</a>
-        <a href="https://github.com/qapdex-maker/idun-sdk" target="_blank" rel="noopener">idun-sdk on GitHub</a>
-        <a href="https://pypi.org/project/idun-sdk/1.0.35/" target="_blank" rel="noopener">idun-sdk 1.0.35 on PyPI</a>
-        <a href="https://qapdex-maker.github.io/idun-playground/" target="_blank" rel="noopener">Live playground</a>
+        <a href="https://github.com/qapdex-maker/idun-sdk" target="_blank" rel="noopener" data-de="idun-sdk auf GitHub" data-en="idun-sdk on GitHub">idun-sdk on GitHub</a>
+        <a href="https://pypi.org/project/idun-sdk/1.0.35/" target="_blank" rel="noopener" data-de="idun-sdk 1.0.35 auf PyPI" data-en="idun-sdk 1.0.35 on PyPI">idun-sdk 1.0.35 on PyPI</a>
+        <a href="https://qapdex-maker.github.io/idun-playground/" target="_blank" rel="noopener" data-de="Live-Playground" data-en="Live playground">Live playground</a>
       </div>
     </article>
 
-    <footer>Built with the Idun SDK · Ignite 2026 recap · December 20, 2026 · <a class="il" href="https://github.com/qapdex-maker" target="_blank" rel="noopener">github.com/qapdex-maker</a></footer>
+    <footer><span data-de="Gebaut mit dem Idun SDK · Ignite 2026 Recap · 20. Dezember 2026 · " data-en="Built with the Idun SDK · Ignite 2026 recap · December 20, 2026 · ">Built with the Idun SDK · Ignite 2026 recap · December 20, 2026 · </span><a class="il" href="https://github.com/qapdex-maker" target="_blank" rel="noopener">github.com/qapdex-maker</a></footer>
   </div>
+  <script src="i18n.js"></script>
 </body>
 </html>

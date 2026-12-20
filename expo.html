@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Contoso Expo 2027 — Idun Tool-Agent Showcase</title>
+<title data-de="Contoso Expo 2027 — Idun Tool-Agent-Stellplatz" data-en="Contoso Expo 2027 — Idun Tool-Agent Showcase">Contoso Expo 2027 — Idun Tool-Agent Showcase</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;450&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="mode-toggle.css"/>
@@ -103,6 +103,7 @@
     header button { white-space: nowrap; }
   }
 </style>
+<link rel="stylesheet" href="lang.css"/>
 </head>
 <body class="min-h-screen pb-20 selection:bg-foundry-purple/30">
 
@@ -127,6 +128,7 @@
       <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='diff.html'">
         <span class="material-symbols-outlined text-[16px] align-middle">compare</span><span class="hidden sm:inline"> Trace Diff</span>
       </button>
+      <button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">EN</button>
     </div>
   </div>
 </header>
@@ -139,7 +141,7 @@
       <div>
         <div class="chip text-foundry-purple mb-3 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">emoji_events</span> BOOTH SHOWCASE</div>
         <h1 class="font-foundry text-display text-foundry-ink leading-none">Contoso Expo 2027</h1>
-        <p class="font-segoe text-body-lg text-foundry-muted mt-3 max-w-2xl">Live-Demo des <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> Tool-Agents. Demo wählen, dann <span class="font-semibold">Live starten</span> — die Reasoning- und Tool-Schritte erscheinen live auf der Bühne.</p>
+        <p class="font-segoe text-body-lg text-foundry-muted mt-3 max-w-2xl" data-de='Live-Demo des <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> Tool-Agents. Demo wählen, dann <span class="font-semibold">Live starten</span> — die Reasoning- und Tool-Schritte erscheinen live auf der Bühne.' data-en='Live demo of the <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> tool agent. Choose a demo, then <span class="font-semibold">start live</span> — reasoning and tool steps appear live on stage.'>Live-Demo des <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> Tool-Agents. Demo wählen, dann <span class="font-semibold">Live starten</span> — die Reasoning- und Tool-Schritte erscheinen live auf der Bühne.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <div class="cap-card rounded-lg px-4 py-3 text-center w-full sm:w-auto"><div class="chip text-foundry-muted">AGENT</div><div class="font-segoe text-[13px] text-foundry-ink mt-1">NatureLM-Idun-5-MoE</div></div>
@@ -151,39 +153,39 @@
 
   <!-- CONTROL ROW: dropdown (no auto-run) + explicit button -->
   <section class="bg-foundry-surface border border-foundry-border rounded-lg paper-shadow p-5 mb-6">
-    <div class="chip text-foundry-muted mb-3 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">tune</span> DEMO-STATION WÄHLEN</div>
+    <div class="chip text-foundry-muted mb-3 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">tune</span> <span data-de="DEMO-STATION WÄHLEN" data-en="CHOOSE DEMO STATION">DEMO-STATION WÄHLEN</span></div>
     <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
       <select id="demo-select" class="font-segoe text-[14px] border border-foundry-border rounded px-3 py-2.5 bg-foundry-surface-2 text-foundry-ink focus:border-foundry-purple outline-none flex-grow">
-        <option value="">— Demo laden …</option>
+        <option value="" data-de="— Demo laden …" data-en="— Loading demo …">— Demo laden …</option>
       </select>
       <button id="run-btn" class="btn-foundry px-6 py-2.5 rounded font-segoe text-[13px] font-semibold flex items-center justify-center gap-2 transition-all disabled:opacity-50">
         <span id="run-icon" class="material-symbols-outlined text-[18px]">play_arrow</span>
-        <span id="run-label">Live starten ▸</span>
+        <span id="run-label" data-de="Live starten ▸" data-en="Start live ▸">Live starten ▸</span>
       </button>
       <button id="rand-btn" class="font-segoe text-[13px] px-4 py-2.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors">
-        <span class="material-symbols-outlined text-[16px] align-middle">shuffle</span> Zufall
+        <span class="material-symbols-outlined text-[16px] align-middle">shuffle</span> <span data-de="Zufall" data-en="Random">Zufall</span>
       </button>
     </div>
-    <div id="control-status" class="font-segoe text-[13px] text-foundry-muted mt-3">Bereit — Demo oben wählen und <span class="font-semibold">Live starten</span> klicken.</div>
+    <div id="control-status" class="font-segoe text-[13px] text-foundry-muted mt-3" data-de='Bereit — Demo oben wählen und <span class="font-semibold">Live starten</span> klicken.' data-en='Ready — choose a demo above and click <span class="font-semibold">Start live</span>.'>Bereit — Demo oben wählen und <span class="font-semibold">Live starten</span> klicken.</div>
   </section>
 
   <!-- STAGE -->
   <section class="bg-foundry-surface border border-foundry-border rounded-lg paper-shadow flex flex-col overflow-hidden">
     <div class="p-5 border-b border-foundry-border flex flex-wrap items-center justify-between gap-2">
       <div>
-        <h2 class="font-foundry text-title text-foundry-ink">Live Stage</h2>
-        <p class="font-segoe text-[13px] text-foundry-muted">Agent-Trajectory in Echtzeit</p>
+        <h2 class="font-foundry text-title text-foundry-ink" data-de="Live-Bühne" data-en="Live Stage">Live Stage</h2>
+        <p class="font-segoe text-[13px] text-foundry-muted" data-de="Agent-Trajectory in Echtzeit" data-en="Agent trajectory in real time">Agent-Trajectory in Echtzeit</p>
       </div>
-      <div class="flex items-center gap-2"><div class="status-dot bg-emerald-400 animate-pulse"></div><span class="chip text-emerald-400 tracking-widest uppercase">Booth Mode</span></div>
+      <div class="flex items-center gap-2"><div class="status-dot bg-emerald-400 animate-pulse"></div><span class="chip text-emerald-400 tracking-widest uppercase" data-de="Booth-Modus" data-en="Booth Mode">Booth Mode</span></div>
     </div>
 
     <div class="p-5 flex-grow flex flex-col gap-4 min-h-[520px]">
       <div>
-        <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> AKTIVE DEMO</div>
-        <div id="stage-prompt" class="font-segoe text-body text-foundry-ink bg-foundry-surface-2 border border-foundry-border rounded p-4 min-h-[72px]">Wähle oben eine Demo-Station, um die Live-Bühne zu starten.</div>
+        <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> <span data-de="AKTIVE DEMO" data-en="ACTIVE DEMO">AKTIVE DEMO</span></div>
+        <div id="stage-prompt" class="font-segoe text-body text-foundry-ink bg-foundry-surface-2 border border-foundry-border rounded p-4 min-h-[72px]" data-de="Wähle oben eine Demo-Station, um die Live-Bühne zu starten." data-en="Choose a demo station above to start the live stage.">Wähle oben eine Demo-Station, um die Live-Bühne zu starten.</div>
       </div>
 
-      <div id="stage-status" class="font-segoe text-[13px] text-foundry-muted">Bereit.</div>
+      <div id="stage-status" class="font-segoe text-[13px] text-foundry-muted" data-de="Bereit." data-en="Ready.">Bereit.</div>
 
       <div>
         <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">account_tree</span> AGENT TRACE</div>
@@ -191,13 +193,13 @@
       </div>
 
       <div>
-        <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">chat</span> ANTWORT</div>
+        <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">chat</span> <span data-de="ANTWORT" data-en="ANSWER">ANTWORT</span></div>
         <div id="stage-answer" class="font-segoe text-body text-foundry-ink whitespace-pre-wrap bg-foundry-surface-2 border border-foundry-border rounded p-4 min-h-[140px] max-h-[420px] overflow-y-auto custom-scrollbar"></div>
       </div>
     </div>
   </section>
 
-  <footer class="mt-10 mb-2 text-center text-[12px] text-foundry-muted">
+  <footer class="mt-10 mb-2 text-center text-[12px] text-foundry-muted" data-de='Powered by <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> · Azure AI Foundry — Tool-Agent-Stellplatz' data-en='Powered by <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> · Azure AI Foundry — Tool-Agent Showcase'>
     Powered by <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> · Azure AI Foundry — Tool-Agent Showcase
   </footer>
 </main>
@@ -422,5 +424,6 @@
 
   loadExpo();
 </script>
+  <script src="i18n.js"></script>
 </body>
 </html>

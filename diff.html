@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Azure AI Foundry — Idun Side-by-Side Trace Diff</title>
+<title data-de="Azure AI Foundry — Idun Side-by-Side-Trace-Diff" data-en="Azure AI Foundry — Idun Side-by-Side Trace Diff">Azure AI Foundry — Idun Side-by-Side Trace Diff</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;450&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="mode-toggle.css"/>
@@ -60,6 +60,7 @@
   .step-shared { opacity: 0.78; }
   .col-divider { background: linear-gradient(180deg, transparent, var(--border), transparent); }
 </style>
+<link rel="stylesheet" href="lang.css"/>
 </head>
 <body class="min-h-screen">
 
@@ -78,6 +79,7 @@
     <div class="flex items-center gap-2">
       <div id="mode-mount" class="mr-1"></div>
       <div id="kiosk-mount" class="mr-1"></div>
+      <button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">EN</button>
       <button id="theme-toggle" class="material-symbols-outlined text-[22px] text-foundry-muted hover:text-foundry-purple cursor-pointer">light_mode</button>
     </div>
   </div>
@@ -86,28 +88,28 @@
 <main class="pt-20 max-w-[1440px] mx-auto px-6 pb-10">
   <div class="mb-5">
     <h1 class="font-foundry-serif text-title text-foundry-ink">Side-by-Side Trace Diff</h1>
-    <p class="text-foundry-muted text-[13px] mt-1">Zwei Prompt-Läufe nebeneinander — Tool-Timeline verglichen. Shared Steps zeilenweise gepaart, Unique Steps fallen in der jeweiligen Spalte auf.</p>
+    <p class="text-foundry-muted text-[13px] mt-1" data-de="Zwei Prompt-Läufe nebeneinander — Tool-Timeline verglichen. Shared Steps zeilenweise gepaart, Unique Steps fallen in der jeweiligen Spalte auf." data-en="Two prompt runs side by side — tool timeline compared. Shared steps paired row by row, unique steps stand out in their column.">Zwei Prompt-Läufe nebeneinander — Tool-Timeline verglichen. Shared Steps zeilenweise gepaart, Unique Steps fallen in der jeweiligen Spalte auf.</p>
   </div>
 
   <!-- inputs -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
     <div>
       <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">looks_one</span> PROMPT A</div>
-      <textarea id="promptA" rows="3" class="font-segoe text-body w-full border border-foundry-border rounded p-3 bg-foundry-surface-2 text-foundry-ink resize-none focus:border-foundry-purple outline-none" placeholder="Prompt A eingeben…"></textarea>
+      <textarea id="promptA" rows="3" class="font-segoe text-body w-full border border-foundry-border rounded p-3 bg-foundry-surface-2 text-foundry-ink resize-none focus:border-foundry-purple outline-none" placeholder="Prompt A eingeben…" data-ph-de="Prompt A eingeben…" data-ph-en="Enter prompt A…"></textarea>
     </div>
     <div>
       <div class="chip text-foundry-muted mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">looks_two</span> PROMPT B</div>
-      <textarea id="promptB" rows="3" class="font-segoe text-body w-full border border-foundry-border rounded p-3 bg-foundry-surface-2 text-foundry-ink resize-none focus:border-foundry-purple outline-none" placeholder="Prompt B eingeben…"></textarea>
+      <textarea id="promptB" rows="3" class="font-segoe text-body w-full border border-foundry-border rounded p-3 bg-foundry-surface-2 text-foundry-ink resize-none focus:border-foundry-purple outline-none" placeholder="Prompt B eingeben…" data-ph-de="Prompt B eingeben…" data-ph-en="Enter prompt B…"></textarea>
     </div>
   </div>
   <div class="flex items-center gap-3 mb-6">
     <button id="run" class="btn-foundry px-6 py-2.5 rounded font-segoe text-[13px] font-semibold flex items-center gap-2 transition-all disabled:opacity-50">
-      <span class="material-symbols-outlined text-[18px]">compare</span><span>Vergleichen</span>
+      <span class="material-symbols-outlined text-[18px]">compare</span><span data-de="Vergleichen" data-en="Compare">Vergleichen</span>
     </button>
-    <span id="status" class="text-[13px] text-foundry-muted">Bereit.</span>
+    <span id="status" class="text-[13px] text-foundry-muted" data-de="Bereit." data-en="Ready.">Bereit.</span>
     <div class="ml-auto flex items-center gap-2">
-      <button id="fmt-md" class="font-segoe text-[12px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors">Export MD</button>
-      <button id="fmt-json" class="font-segoe text-[12px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors">Export JSON</button>
+      <button id="fmt-md" class="font-segoe text-[12px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" data-de="Export MD" data-en="Export MD">Export MD</button>
+      <button id="fmt-json" class="font-segoe text-[12px] px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" data-de="Export JSON" data-en="Export JSON">Export JSON</button>
     </div>
   </div>
 
@@ -267,5 +269,6 @@
     IdunBrand.mount(document.getElementById('kiosk-mount'));
   }
 </script>
+  <script src="i18n.js"></script>
 </body>
 </html>
