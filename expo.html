@@ -247,10 +247,10 @@
       sel.appendChild(opt);
       });
       if (!DEMOS.length) {
-      controlStatus.textContent = "Keine Demo-Prompts geladen (Prompt-Packs fehlen).";
+      controlStatus.textContent = window.__t("Keine Demo-Prompts geladen (Prompt-Packs fehlen).", "No demo prompts loaded (prompt packs missing).");
       }
     } catch (e) {
-      controlStatus.textContent = "Expo-Daten nicht erreichbar.";
+      controlStatus.textContent = window.__t("Expo-Daten nicht erreichbar.", "Expo data unreachable.");
     }
   }
 
@@ -328,7 +328,7 @@
           if (stepCount > 0) TraceViz.markDone(stageTrace, stepCount - 1, ev.step);
           TraceViz.markRunning(stageTrace, ev.step);
           stepCount++;
-          stageStatus.textContent = `Agent arbeitet… (${stepCount} Schritt${stepCount > 1 ? 'e' : ''})`;
+          stageStatus.textContent = window.__t(`Agent arbeitet… (${stepCount} Schritt${stepCount > 1 ? 'e' : ''})`, `Agent working… (${stepCount} step${stepCount > 1 ? 's' : ''})`);
         } else if (ev.type === 'done') {
           if (Array.isArray(ev.steps)) {
             finalSteps = ev.steps;
@@ -350,7 +350,7 @@
   async function runSelected() {
     if (busy) return;
     const d = selectedDemo();
-    if (!d) { controlStatus.textContent = "Bitte zuerst eine Demo aus dem Dropdown wählen."; return; }
+    if (!d) { controlStatus.textContent = window.__t("Bitte zuerst eine Demo aus dem Dropdown wählen.", "Choose a demo from the dropdown first."); return; }
     // request the recorded replay for this exact (pack,key) so the stage shows a
     // real trace even with no live token.
     const opt = sel.options[sel.selectedIndex];
@@ -358,21 +358,21 @@
       ? [opt.dataset.pack, opt.dataset.key] : null;
     setBusy(true);
     stagePrompt.textContent = d.prompt;
-    stageStatus.innerHTML = '<span class="spinner inline-block align-middle mr-2"></span>Agent startet…';
-    stageTrace.innerHTML = '<div class="text-[12px] text-foundry-muted italic">Agent denkt… (Schritte erscheinen live)</div>';
+    stageStatus.innerHTML = '<span class="spinner inline-block align-middle mr-2"></span>' + window.__t("Agent startet…", "Starting agent…");
+    stageTrace.innerHTML = '<div class="text-[12px] text-foundry-muted italic">' + window.__t("Agent denkt… (Schritte erscheinen live)", "Agent thinking… (steps appear live)") + '</div>';
     stageAnswer.textContent = "";
     const t0 = performance.now();
     try {
       const res = await streamWithRetry(d.prompt, demoKey, IdunMode.current() === 'demo');
       const ms = Math.round(performance.now() - t0);
-      stageAnswer.textContent = res.answer || "(keine Antwort erhalten)";
+      stageAnswer.textContent = res.answer || window.__t("(keine Antwort erhalten)", "(no answer received)");
       stageAnswer.scrollTop = stageAnswer.scrollHeight;
       stageAnswer.scrollIntoView({ behavior: "smooth", block: "nearest" });
       const n = res.steps ? res.steps.length : res.stepCount;
       const demoBadge = res.demo
         ? ' · <span class="text-foundry-warn font-semibold">DEMO-REPLAY</span>'
         : '';
-      stageStatus.innerHTML = `Antwort in ${ms} ms · ${n} Schritt${n > 1 ? 'e' : ''}${demoBadge}`;
+      stageStatus.innerHTML = window.__t(`Antwort in ${ms} ms · ${n} Schritt${n > 1 ? 'e' : ''}`, `Answer in ${ms} ms · ${n} step${n > 1 ? 's' : ''}`) + demoBadge;
       if (res.demo) {
         controlStatus.innerHTML = `✓ „${d.title}" (Demo-Replay). Für Live-Ergebnis <code>idun login</code> ausführen.`;
       } else {
@@ -380,14 +380,16 @@
       }
     } catch (e) {
       const msg = e.message || String(e);
-      stageStatus.textContent = "Fehler";
+      stageStatus.textContent = window.__t("Fehler", "Error");
       if (/No valid FOUNDRY_TOKEN|not valid|token/i.test(msg)) {
-        stageAnswer.textContent =
-          "Die Live-Demo benötigt einen gültigen Foundry-Token.\n\nBitte im Terminal ausführen:\n  idun login\n\nDanach diese Demo erneut starten.";
-        controlStatus.textContent = "Live-Token fehlt oder abgelaufen — `idun login` ausführen.";
+        stageAnswer.textContent = window.__t(
+          "Die Live-Demo benötigt einen gültigen Foundry-Token.\n\nBitte im Terminal ausführen:\n  idun login\n\nDanach diese Demo erneut starten.",
+          "The live demo requires a valid Foundry token.\n\nRun in the terminal:\n  idun login\n\nThen start this demo again."
+        );
+        controlStatus.textContent = window.__t("Live-Token fehlt oder abgelaufen — `idun login` ausführen.", "Live token missing or expired — run `idun login`.");
       } else {
-        stageAnswer.textContent = "Verbindungsfehler: " + msg;
-        controlStatus.textContent = "Fehler: " + msg;
+        stageAnswer.textContent = window.__t("Verbindungsfehler: ", "Connection error: ") + msg;
+        controlStatus.textContent = window.__t("Fehler: ", "Error: ") + msg;
       }
     } finally {
       setBusy(false);
@@ -409,8 +411,8 @@
   if (window.IdunMode) {
     IdunMode.mount(document.getElementById('mode-mount'), function (mode) {
       controlStatus.textContent = mode === 'demo'
-        ? 'Modus: DEMO — es wird kein Live-Token verwendet (aufgezeichnete Replays).'
-        : 'Modus: LIVE — versucht echten Agent-Lauf (idun login falls nötig).';
+        ? window.__t('Modus: DEMO — es wird kein Live-Token verwendet (aufgezeichnete Replays).', 'Mode: DEMO — no live token is used (recorded replays).')
+        : window.__t('Modus: LIVE — versucht echten Agent-Lauf (idun login falls nötig).', 'Mode: LIVE — attempts a real agent run (run idun login if needed).');
     });
   }
   // Mount the Kiosk/Vollbild button (also auto-enters on ?kiosk=1)
