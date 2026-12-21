@@ -3,6 +3,21 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0e0e12" id="theme-color" name="theme-color"/>
+<script>
+  // Apply the saved/selected design before paint to avoid a flash.
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var theme = params.get('theme') || localStorage.getItem('idun_theme') || 'dark';
+      if (['dark', 'light', 'retro', 'paper'].indexOf(theme) === -1) theme = 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.toggle('dark', theme === 'dark' || theme === 'retro');
+      var meta = document.getElementById('theme-color');
+      if (meta) meta.setAttribute('content', theme === 'paper' ? '#f6f3ec' : theme === 'light' ? '#ffffff' : '#0e0e12');
+    } catch (e) {}
+  })();
+</script>
 <title data-de="Contoso Expo 2027 — Idun Tool-Agent-Stellplatz" data-en="Contoso Expo 2027 — Idun Tool-Agent Showcase">Contoso Expo 2027 — Idun Tool-Agent Showcase</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;450&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
@@ -103,9 +118,10 @@
     header button { white-space: nowrap; }
   }
 </style>
+<link rel="stylesheet" href="theme.css"/>
 <link rel="stylesheet" href="lang.css"/>
 </head>
-<body class="min-h-screen pb-20 selection:bg-foundry-purple/30">
+<body id="expo-page" class="min-h-screen pb-20 selection:bg-foundry-purple/30">
 
 <!-- Foundry top bar -->
 <header class="fixed top-0 w-full bg-foundry-bg/85 backdrop-blur border-b border-foundry-border z-50">
@@ -120,6 +136,7 @@
       </div>
     </div>
     <div class="flex items-center gap-2 sm:gap-3">
+      <div id="theme-mount" class="theme-switcher mr-1"></div>
       <div id="mode-mount" class="mr-1"></div>
       <div id="kiosk-mount" class="mr-1"></div>
       <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='playground.html?v=offline1'">
@@ -167,6 +184,7 @@
       </button>
     </div>
     <div id="control-status" class="font-segoe text-[13px] text-foundry-muted mt-3" data-de='Bereit — Demo oben wählen und <span class="font-semibold">Live starten</span> klicken.' data-en='Ready — choose a demo above and click <span class="font-semibold">Start live</span>.'>Bereit — Demo oben wählen und <span class="font-semibold">Live starten</span> klicken.</div>
+    <div id="station-grid" class="mt-3 hidden grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4" aria-label="Demo-Stationen"></div>
   </section>
 
   <!-- STAGE -->
@@ -197,6 +215,183 @@
         <div id="stage-answer" class="font-segoe text-body text-foundry-ink whitespace-pre-wrap bg-foundry-surface-2 border border-foundry-border rounded p-4 min-h-[140px] max-h-[420px] overflow-y-auto custom-scrollbar"></div>
       </div>
     </div>
+  </section>
+
+  <!-- 2027 OUTLOOK / RESEARCH -->
+  <section id="outlook" class="bg-foundry-surface border border-foundry-border rounded-lg paper-shadow p-5 sm:p-6 mb-6 scroll-mt-24">
+    <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+      <div class="min-w-0">
+        <div class="chip text-foundry-purple mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">history_edu</span> <span data-de="2027 OUTLOOK · RECHERCHE" data-en="2027 OUTLOOK · RESEARCH">2027 OUTLOOK · RECHERCHE</span></div>
+        <h2 class="font-foundry text-title text-foundry-ink" data-de="2027: Foundry &amp; AI im Blick" data-en="2027: Foundry &amp; AI on the radar">2027: Foundry &amp; AI im Blick</h2>
+        <p class="font-segoe text-[13px] text-foundry-muted mt-1 max-w-3xl" data-de="Recherchestand 20.12.2026 aus Ignite 2026, dem Microsoft AI Brief, Microsoft Learn und dem Tech-Hub-Timeline. GA-/Preview-Status und Q1-2027-Schätzungen sind gepflegt, aber keine Produktzusagen." data-en="Research status 20 Dec 2026 from Ignite 2026, the Microsoft AI Brief, Microsoft Learn and the Tech Hub timeline. GA/preview status and Q1 2027 estimates are curated, not product commitments.">Recherchestand 20.12.2026 aus Ignite 2026, dem Microsoft AI Brief, Microsoft Learn und dem Tech-Hub-Timeline. GA-/Preview-Status und Q1-2027-Schätzungen sind gepflegt, aber keine Produktzusagen.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Themen filtern">
+          <button type="button" class="filter-chip" data-filter="all" aria-pressed="true" data-de="Alle" data-en="All">Alle</button>
+          <button type="button" class="filter-chip" data-filter="ga" aria-pressed="false" data-de="GA" data-en="GA">GA</button>
+          <button type="button" class="filter-chip" data-filter="preview" aria-pressed="false" data-de="Preview" data-en="Preview">Preview</button>
+          <button type="button" class="filter-chip" data-filter="2027" aria-pressed="false" data-de="2027" data-en="2027">2027</button>
+        </div>
+        <a class="research-link" href="research/foundry-2027.html">Research &amp; Docs <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
+      </div>
+    </div>
+
+    <div id="outlook-grid" class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <article class="outlook-card" data-outlook-card data-status="ga">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="status-chip"><span class="material-symbols-outlined text-[12px]">trending_up</span> GA + Preview</div>
+          <span class="chip text-foundry-muted">CONTINUOUS IMPROVEMENT</span>
+        </div>
+        <h3 data-de="Agenten werden lernend — im Review" data-en="Agents get smarter — in review">Agenten werden lernend — im Review</h3>
+        <p data-de="Insights und Multi-Turn-Evaluation sind GA; Annotation, Rubriken und der neue Optimizer-Pfad laufen als Preview." data-en="Insights and multi-turn evaluation are GA; annotation, rubrics, and the new optimizer path are in preview.">Insights und Multi-Turn-Evaluation sind GA; Annotation, Rubriken und der neue Optimizer-Pfad laufen als Preview.</p>
+        <ul data-de="<li>Traces aus Produktion → wiederkehrende Fehler</li><li>Fix gegen Evaluation testen, nicht blind deployen</li><li>Agent Optimizer ändert nichts automatisch</li>" data-en="<li>Production traces → recurring failures</li><li>Test a fix against evaluation; don’t deploy blindly</li><li>Agent Optimizer doesn’t change production automatically</li>">
+          <li>Traces aus Produktion → wiederkehrende Fehler</li>
+          <li>Fix gegen Evaluation testen, nicht blind deployen</li>
+          <li>Agent Optimizer ändert nichts automatisch</li>
+        </ul>
+        <details>
+          <summary data-de="Im Booth &amp; Quellen" data-en="In the booth &amp; sources">Im Booth &amp; Quellen</summary>
+          <div class="booth-note" data-de="Die Bühne ist genau dieser Loop: Tool-Schritt ansehen, Vergleich laufen lassen, Fix prüfen." data-en="The stage is exactly this loop: inspect a tool step, run the comparison, check a fix.">Die Bühne ist genau dieser Loop: Tool-Schritt ansehen, Vergleich laufen lassen, Fix prüfen.</div>
+          <div class="source-list">
+            <a href="https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/" target="_blank" rel="noopener">Ignite 2026 Blog</a>
+            <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview" target="_blank" rel="noopener">Agent Optimizer</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="outlook-card" data-outlook-card data-status="ga">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="status-chip"><span class="material-symbols-outlined text-[12px]">voice_chat</span> GA + Preview</div>
+          <span class="chip text-foundry-muted">AGENTS &amp; VOICE</span>
+        </div>
+        <h3 data-de="Voice, Browser und Agent-zu-Agent" data-en="Voice, browser and agent-to-agent">Voice, Browser und Agent-zu-Agent</h3>
+        <p data-de="Voice agents, externe Agenten-Registrierung, Hosted-Agent-Egress und A2A sind GA; autonome Agenten und Browser-Automation-Erweiterungen laufen als Preview." data-en="Voice agents, external-agent registration, hosted-agent egress controls and A2A are GA; autonomous agents and browser-automation extensions are in preview.">Voice agents, externe Agenten-Registrierung, Hosted-Agent-Egress und A2A sind GA; autonome Agenten und Browser-Automation-Erweiterungen laufen als Preview.</p>
+        <ul data-de="<li>Sprache/Telefon als Agent-Channel</li><li>Browser-/Systemaktionen als Tool</li><li>A2A für Agent-zu-Agent</li>" data-en="<li>Voice/phone as an agent channel</li><li>Browser/system actions as tools</li><li>A2A for agent-to-agent</li>">
+          <li>Sprache/Telefon als Agent-Channel</li>
+          <li>Browser-/Systemaktionen als Tool</li>
+          <li>A2A für Agent-zu-Agent</li>
+        </ul>
+        <details>
+          <summary data-de="Im Booth &amp; Quellen" data-en="In the booth &amp; sources">Im Booth &amp; Quellen</summary>
+          <div class="booth-note" data-de="Die Demo zeigt Tool-Ketten; 2027 wird Audio und Browser zum zweiten Ort der Aktion." data-en="The demo shows tool chains; in 2027 audio and browser become a second place for action.">Die Demo zeigt Tool-Ketten; 2027 wird Audio und Browser zum zweiten Ort der Aktion.</div>
+          <div class="source-list">
+            <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank" rel="noopener">Agent Service</a>
+            <a href="https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/" target="_blank" rel="noopener">Ignite 2026 Blog</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="outlook-card" data-outlook-card data-status="ga">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="status-chip"><span class="material-symbols-outlined text-[12px]">dns</span> GA + Preview</div>
+          <span class="chip text-foundry-muted">MODELS &amp; INFRA</span>
+        </div>
+        <h3 data-de="Managed Compute, Open Weights und eigene Cluster" data-en="Managed Compute, open weights and your own clusters">Managed Compute, Open Weights und eigene Cluster</h3>
+        <p data-de="Managed Compute ist GA für Open Models; BYO Weights, LoRA-Adapter und Foundry on AKS sind Preview." data-en="Managed Compute is GA for open models; BYO weights, LoRA adapters and Foundry on AKS are in preview.">Managed Compute ist GA für Open Models; BYO Weights, LoRA-Adapter und Foundry on AKS sind Preview.</p>
+        <ul data-de="<li>Eigene GPUs/Cluster für Datenresidenz</li><li>10.000+ Modelle, ~50 neue pro Monat</li><li>LoRA und eigene Gewichte als Optionen</li>" data-en="<li>Own GPUs/clusters for data residency</li><li>10,000+ models, ~50 new per month</li><li>LoRA and custom weights as options</li>">
+          <li>Eigene GPUs/Cluster für Datenresidenz</li>
+          <li>10.000+ Modelle, ~50 neue pro Monat</li>
+          <li>LoRA und eigene Gewichte als Optionen</li>
+        </ul>
+        <details>
+          <summary data-de="Im Booth &amp; Quellen" data-en="In the booth &amp; sources">Im Booth &amp; Quellen</summary>
+          <div class="booth-note" data-de="Die Demo läuft heute auf Foundry; 2027 lohnt der Vergleich mit selbst gehosteten/open-weight Varianten." data-en="The demo runs on Foundry today; in 2027 it is worth comparing with self-hosted/open-weight variants.">Die Demo läuft heute auf Foundry; 2027 lohnt der Vergleich mit selbst gehosteten/open-weight Varianten.</div>
+          <div class="source-list">
+            <a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview" target="_blank" rel="noopener">Models Overview</a>
+            <a href="https://techcommunity.microsoft.com/blog/appsonazureblog/run-models-and-agents-on-your-own-kubernetes-clusters-aks-at-microsoft-ignite-20/4573912" target="_blank" rel="noopener">Foundry on AKS</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="outlook-card" data-outlook-card data-status="preview">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="status-chip"><span class="material-symbols-outlined text-[12px]">route</span> Preview</div>
+          <span class="chip text-foundry-muted">ROUTER &amp; COST</span>
+        </div>
+        <h3 data-de="Modellwahl, Kosten und Betrieb" data-en="Model choice, cost and operations">Modellwahl, Kosten und Betrieb</h3>
+        <p data-de="Model Router Auto, Cost Optimization, Fleet/Operations und Cost Controls sind Preview; der Router entscheidet pro Request, der Optimizer über die Konfiguration." data-en="Model Router Auto, Cost Optimization, Fleet/Operations and Cost Controls are in preview; the router decides per request, the optimizer decides the configuration.">Model Router Auto, Cost Optimization, Fleet/Operations und Cost Controls sind Preview; der Router entscheidet pro Request, der Optimizer über die Konfiguration.</p>
+        <ul data-de="<li>Qualität und Kosten gemeinsam bewerten</li><li>Betrieb/Observability für viele Agenten</li><li>Preview vor Produktion prüfen</li>" data-en="<li>Evaluate quality and cost together</li><li>Operations/observability for many agents</li><li>Check preview before production</li>">
+          <li>Qualität und Kosten gemeinsam bewerten</li>
+          <li>Betrieb/Observability für viele Agenten</li>
+          <li>Preview vor Produktion prüfen</li>
+        </ul>
+        <details>
+          <summary data-de="Im Booth &amp; Quellen" data-en="In the booth &amp; sources">Im Booth &amp; Quellen</summary>
+          <div class="booth-note" data-de="Die Replay-Schritte zeigen Tool-Verhalten; 2027 gehört Modellwahl und Kosten sichtbar dazu." data-en="The replay steps show tool behavior; in 2027 model choice and cost belong into the view.">Die Replay-Schritte zeigen Tool-Verhalten; 2027 gehört Modellwahl und Kosten sichtbar dazu.</div>
+          <div class="source-list">
+            <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/model-router-agents" target="_blank" rel="noopener">Model Router</a>
+            <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview" target="_blank" rel="noopener">Agent Optimizer</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="outlook-card" data-outlook-card data-status="ga">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="status-chip"><span class="material-symbols-outlined text-[12px]">shield</span> GA + Preview</div>
+          <span class="chip text-foundry-muted">IQ, GOVERNANCE &amp; AGENT 365</span>
+        </div>
+        <h3 data-de="Kontext, Identität und Kontrolle" data-en="Context, identity and control">Kontext, Identität und Kontrolle</h3>
+        <p data-de="Microsoft IQ/Foundry IQ SharePoint ist GA; Knowledge Graphs/Retriever-1, Fleet/Operations und custom Guardrails sind Preview/Private Preview." data-en="Microsoft IQ/Foundry IQ SharePoint is GA; knowledge graphs/Retriever-1, Fleet/Operations and custom guardrails are preview/private preview.">Microsoft IQ/Foundry IQ SharePoint ist GA; Knowledge Graphs/Retriever-1, Fleet/Operations und custom Guardrails sind Preview/Private Preview.</p>
+        <ul data-de="<li>Grounded Antworten mit Belegen</li><li>Agent-Identität und Richtlinien</li><li>Governance über den Lebenszyklus</li>" data-en="<li>Grounded answers with evidence</li><li>Agent identity and policies</li><li>Governance across the lifecycle</li>">
+          <li>Grounded Antworten mit Belegen</li>
+          <li>Agent-Identität und Richtlinien</li>
+          <li>Governance über den Lebenszyklus</li>
+        </ul>
+        <details>
+          <summary data-de="Im Booth &amp; Quellen" data-en="In the booth &amp; sources">Im Booth &amp; Quellen</summary>
+          <div class="booth-note" data-de="Demo-Antworten sind nachvollziehbar; 2027 gehört Policy/Identität in den Design." data-en="Demo answers are traceable; in 2027 policy/identity belong into the design.">Demo-Antworten sind nachvollziehbar; 2027 gehört Policy/Identität in den Design.</div>
+          <div class="source-list">
+            <a href="https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/" target="_blank" rel="noopener">Ignite 2026 Blog</a>
+            <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank" rel="noopener">Agent Service</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="outlook-card is-deadline" data-outlook-card data-status="2027">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="status-chip"><span class="material-symbols-outlined text-[12px]">event_bus</span> Deadline</div>
+          <span class="chip text-foundry-muted">MIGRATION 2027</span>
+        </div>
+        <h3 data-de="Zwei harte 2027-Termine" data-en="Two hard 2027 deadlines">Zwei harte 2027-Termine</h3>
+        <p data-de="Classic Foundry Agents v1 endet am 31.03.2027; Prompt Flow am 20.04.2027. Beides ist kein Blog-Datum, sondern ein Support-Ende." data-en="Classic Foundry Agents v1 ends on 31 Mar 2027; Prompt Flow on 20 Apr 2027. Both are support-end dates, not blog dates.">Classic Foundry Agents v1 endet am 31.03.2027; Prompt Flow am 20.04.2027. Beides ist kein Blog-Datum, sondern ein Support-Ende.</p>
+        <ul data-de="<li>Agents v1 → Agents v2/Responses API</li><li>Prompt Flow → Microsoft Agent Framework</li><li>Container-/Runtime-Updates vorher prüfen</li>" data-en="<li>Agents v1 → Agents v2/Responses API</li><li>Prompt Flow → Microsoft Agent Framework</li><li>Check container/runtime updates first</li>">
+          <li>Agents v1 → Agents v2/Responses API</li>
+          <li>Prompt Flow → Microsoft Agent Framework</li>
+          <li>Container-/Runtime-Updates vorher prüfen</li>
+        </ul>
+        <details>
+          <summary data-de="Im Booth &amp; Quellen" data-en="In the booth &amp; sources">Im Booth &amp; Quellen</summary>
+          <div class="booth-note" data-de="Der Booth ist ein Tool-Agent-Beispiel; für neue Builds direkt den Agenten-v2-/Framework-Weg wählen." data-en="The booth is a tool-agent example; for new builds choose the Agents v2/framework path directly.">Der Booth ist ein Tool-Agent-Beispiel; für neue Builds direkt den Agenten-v2-/Framework-Weg wählen.</div>
+          <div class="source-list">
+            <a href="https://learn.microsoft.com/azure/foundry-classic/agents/whats-new" target="_blank" rel="noopener">Agents (classic)</a>
+            <a href="https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/migrate-prompt-flow-to-agent-framework?view=azureml-api-2" target="_blank" rel="noopener">Prompt Flow Migration</a>
+          </div>
+        </details>
+      </article>
+
+      <article class="outlook-card" data-outlook-card data-status="2027">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <div class="status-chip"><span class="material-symbols-outlined text-[12px]">description</span> Q1 2027</div>
+          <span class="chip text-foundry-muted">DOCUMENTS &amp; IMAGES</span>
+        </div>
+        <h3 data-de="Dokumente, Bilder und Q1-2027" data-en="Documents, images and Q1 2027">Dokumente, Bilder und Q1-2027</h3>
+        <p data-de="Di vereinigte Document Intelligence/Content Understanding-Überführung ist im Aufbau; agentic mode, Advanced Contextualization, sync Read/Layout und Signature detection sind für Q1 2027 als GA geplant." data-en="The combined Document Intelligence/Content Understanding transition is underway; agentic mode, Advanced Contextualization, sync Read/Layout and signature detection are planned for GA in Q1 2027.">Di vereinigte Document Intelligence/Content Understanding-Überführung ist im Aufbau; agentic mode, Advanced Contextualization, sync Read/Layout und Signature detection sind für Q1 2027 als GA geplant.</p>
+        <ul data-de="<li>Ein Service statt zwei Clustern</li><li>Agentische Extraktion</li><li>GPT-image-2.6 Flare/Sunburst und GPT-6.3 Astra sind im Dezember 2026 gestartet</li>" data-en="<li>One service instead of two clusters</li><li>Agentic extraction</li><li>GPT-image-2.6 Flare/Sunburst and GPT-6.3 Astra launched in December 2026</li>">
+          <li>Ein Service statt zwei Clustern</li>
+          <li>Agentische Extraktion</li>
+          <li>GPT-image-2.6 Flare/Sunburst und GPT-6.3 Astra sind im Dezember 2026 gestartet</li>
+        </ul>
+        <details>
+          <summary data-de="Im Booth &amp; Quellen" data-en="In the booth &amp; sources">Im Booth &amp; Quellen</summary>
+          <div class="booth-note" data-de="Dokument-/Bild-Traces gehören selbstverständlich dazu; 2027 wird die gezieltere Dokumentenagenten-Welt sichtbar." data-en="Document/image traces belong here; 2027 makes the more targeted document-agent world visible.">Dokument-/Bild-Traces gehören selbstverständlich dazu; 2027 wird die gezieltere Dokumentenagenten-Welt sichtbar.</div>
+          <div class="source-list">
+            <a href="https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/" target="_blank" rel="noopener">Document Intelligence</a>
+            <a href="https://tech.hub.ms/ai/timeline?kinds=announced,preview,ga,launch,release&future=show" target="_blank" rel="noopener">Tech Hub Timeline</a>
+          </div>
+        </details>
+      </article>
+    </div>
+    <div id="outlook-empty" class="hidden mt-3 border border-dashed border-foundry-border rounded p-4 text-center text-[13px] text-foundry-muted" data-de="Keine Themen für diesen Filter." data-en="No topics for this filter.">Keine Themen für diesen Filter.</div>
   </section>
 
   <footer class="mt-10 mb-2 text-center text-[12px] text-foundry-muted" data-de='Powered by <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> · Azure AI Foundry — Tool-Agent-Stellplatz' data-en='Powered by <span class="text-foundry-purple font-semibold">NatureLM-Idun-5-MoE</span> · Azure AI Foundry — Tool-Agent Showcase'>
@@ -248,6 +443,7 @@
     } else if (offline) {
       controlStatus.textContent = window.__t(`Offline-Demos: ${DEMOS.length} aufgezeichnete Läufe (kein Backend).`, `Offline demos: ${DEMOS.length} recorded runs (no backend).`);
     }
+    renderStationGrid(DEMOS);
   }
 
   async function loadExpo() {
@@ -274,6 +470,102 @@
     const i = parseInt(sel.value, 10);
     if (isNaN(i) || i < 0 || i >= DEMOS.length) return null;
     return DEMOS[i];
+  }
+
+  function renderStationGrid(list) {
+    const grid = document.getElementById('station-grid');
+    if (!grid) return;
+    if (!list || !list.length) {
+      grid.classList.add('hidden');
+      grid.innerHTML = '';
+      return;
+    }
+    grid.classList.remove('hidden');
+    grid.innerHTML = '';
+    list.forEach(function (d, i) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'station-card';
+      btn.dataset.index = String(i);
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', (d.pack_title || d.pack || 'Demo') + ': ' + d.title + '. Starten.');
+      btn.innerHTML = '<span class="station-title">' + esc(d.title) + '</span>' +
+        '<span class="station-meta">' + esc(d.pack_title || d.pack || 'Offline') + ' · ' + esc((d.prompt || '').slice(0, 70)) + '</span>';
+      btn.addEventListener('click', function () {
+        sel.value = String(i);
+        renderStationSelection(list);
+        runSelected();
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function renderStationSelection(list) {
+    const selected = parseInt(sel.value, 10);
+    document.querySelectorAll('#station-grid .station-card').forEach(function (btn, i) {
+      btn.setAttribute('aria-pressed', String(i === selected));
+    });
+  }
+
+  const THEMES = {
+    dark: { label: 'Foundry Dark', swatch: '#8b5cf6' },
+    light: { label: 'Foundry Light', swatch: '#ffffff' },
+    retro: { label: 'IDUN Retro', swatch: '#00d68f' },
+    paper: { label: 'Paper MS', swatch: '#f6f3ec' }
+  };
+
+  function setTheme(theme, updateUrl) {
+    if (!THEMES[theme]) theme = 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'dark' || theme === 'retro');
+    try { localStorage.setItem('idun_theme', theme); } catch (e) {}
+    const meta = document.getElementById('theme-color');
+    if (meta) meta.setAttribute('content', theme === 'paper' ? '#f6f3ec' : theme === 'light' ? '#ffffff' : '#0e0e12');
+    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeBtn === theme));
+    });
+    if (updateUrl !== false) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('theme', theme);
+        history.replaceState(null, '', url);
+      } catch (e) {}
+    }
+  }
+
+  function mountTheme() {
+    const mount = document.getElementById('theme-mount');
+    if (!mount) return;
+    const current = document.documentElement.dataset.theme || 'dark';
+    mount.innerHTML = '';
+    Object.keys(THEMES).forEach(function (key) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-btn';
+      btn.dataset.themeBtn = key;
+      btn.title = THEMES[key].label;
+      btn.setAttribute('aria-label', THEMES[key].label);
+      btn.setAttribute('aria-pressed', String(key === current));
+      btn.innerHTML = '<span class="theme-swatch" style="background:' + THEMES[key].swatch + '"></span>' +
+        '<span class="theme-label">' + THEMES[key].label.replace('Foundry ', '') + '</span>';
+      btn.addEventListener('click', function () { setTheme(key); });
+      mount.appendChild(btn);
+    });
+  }
+
+  function applyOutlookFilter(filter) {
+    const cards = Array.prototype.slice.call(document.querySelectorAll('[data-outlook-card]'));
+    let visible = 0;
+    cards.forEach(function (card) {
+      const show = filter === 'all' || card.dataset.status === filter;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    const empty = document.getElementById('outlook-empty');
+    if (empty) empty.classList.toggle('hidden', visible > 0);
+    document.querySelectorAll('[data-filter]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
+    });
   }
 
   function setBusy(on) {
@@ -463,6 +755,14 @@
   if (window.IdunBrand) {
     IdunBrand.mount(document.getElementById('kiosk-mount'));
   }
+
+  // Mount the design switcher, wire the 2027 filters and keep station highlight in sync.
+  mountTheme();
+  document.querySelectorAll('[data-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyOutlookFilter(btn.dataset.filter); });
+  });
+  applyOutlookFilter('all');
+  sel.addEventListener('change', function () { renderStationSelection(DEMOS); });
 
   loadExpo();
 </script>
