@@ -67,6 +67,10 @@ network and **never** errors out — it replays a recorded trace (model
 `demo-replay`, full steps). The UI labels it `DEMO-REPLAY`. This keeps the tool
 open to everyone, including users with no Foundry account.
 
+## Designs
+
+`expo.html` and `playground.html` offer four designs: Foundry Dark, Foundry Light, IDUN Retro and Paper MS. The switcher sits in the header; the choice is stored locally and can be set with `?theme=dark|light|retro|paper`.
+
 ## 2027 Research
 
 - [Foundry & AI 2027 — research page](research/foundry-2027.html) — Ignite 2026 GA/Preview overview, the 31.03.2027 and 20.04.2027 migration deadlines, Q1-2027 estimates and source list.

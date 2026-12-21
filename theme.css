@@ -320,3 +320,11 @@ html.kiosk-mode #expo-page .brand-overlay {
   bottom: 12px;
   margin: 0;
 }
+
+/* The playground header carries more controls than a phone can fit; keep the
+   theme switcher and status controls, hide the secondary page links. */
+@media (max-width: 640px) {
+  #nav-expo, #nav-diff { display: none; }
+  #theme-mount { margin-left: 0; }
+  #theme-mount .theme-btn { padding: 5px; }
+}

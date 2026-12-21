@@ -1,14 +1,30 @@
 <!DOCTYPE html>
-<html lang="de" class="dark">
+<html lang="de" class="dark" data-theme="dark">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#0e0e12" id="theme-color" name="theme-color"/>
+<script>
+  // Apply the saved/selected design before paint to avoid a flash.
+  (function () {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var theme = params.get('theme') || localStorage.getItem('idun_theme') || localStorage.getItem('foundry-theme') || 'dark';
+      if (theme === 'foundry') theme = 'dark';
+      if (['dark', 'light', 'retro', 'paper'].indexOf(theme) === -1) theme = 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.toggle('dark', theme === 'dark' || theme === 'retro');
+      var meta = document.getElementById('theme-color');
+      if (meta) meta.setAttribute('content', theme === 'paper' ? '#f6f3ec' : theme === 'light' ? '#ffffff' : '#0e0e12');
+    } catch (e) {}
+  })();
+</script>
 <title data-de="Azure AI Foundry — NatureLM-Idun-5-MoE Spielplatz" data-en="Azure AI Foundry — NatureLM-Idun-5-MoE Playground">Azure AI Foundry — NatureLM-Idun-5-MoE Playground</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;450&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="mode-toggle.css"/>
 <link rel="stylesheet" href="kiosk.css"/>
-<link rel="stylesheet" href="brand.css"/>
+<link rel="stylesheet" href="brand.css?v=2"/>
 <script>
   tailwind.config = {
     darkMode: "class",
@@ -118,6 +134,7 @@
     header button { white-space: nowrap; }
   }
 </style>
+<link rel="stylesheet" href="theme.css?v=2"/>
 <link rel="stylesheet" href="lang.css"/>
 </head>
 <body class="min-h-screen pb-24 selection:bg-foundry-purple/30">
@@ -135,13 +152,13 @@
     </div>
     <div class="flex items-center gap-2 sm:gap-4">
       <div class="flex items-center gap-2">
-        <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='expo.html?v=offline1'">
+        <button id="nav-expo" class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='expo.html?v=offline1'">
           <span class="material-symbols-outlined text-[16px] align-middle">emoji_events</span><span class="hidden sm:inline"> Expo</span>
         </button>
-        <button class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='diff.html?v=offline1'">
+        <button id="nav-diff" class="font-segoe text-[13px] px-2.5 sm:px-3 py-1.5 border border-foundry-border rounded text-foundry-muted hover:border-foundry-purple hover:text-foundry-purple transition-colors" onclick="location.href='diff.html?v=offline1'">
           <span class="material-symbols-outlined text-[16px] align-middle">compare</span><span class="hidden sm:inline"> Trace Diff</span>
         </button>
-        <button id="theme-toggle" class="material-symbols-outlined text-[22px] text-foundry-muted hover:text-foundry-purple cursor-pointer">light_mode</button>
+        <div id="theme-mount" class="theme-switcher ml-1"></div>
         <button id="langBtn" class="lang-toggle" type="button" aria-pressed="false">EN</button>
         <div id="mode-mount" class="ml-1"></div>
         <div id="kiosk-mount" class="ml-1"></div>
@@ -292,18 +309,55 @@
 <script src="brand.js"></script>
 
 <script>
-  // Theme: default dark, persist choice
-  const root = document.documentElement;
-  const themeToggle = document.getElementById('theme-toggle');
-  const saved = localStorage.getItem('foundry-theme');
-  if (saved === 'light') { root.classList.remove('dark'); themeToggle.textContent = 'dark_mode'; }
-  else { root.classList.add('dark'); themeToggle.textContent = 'light_mode'; }
-  themeToggle.addEventListener('click', () => {
-    root.classList.toggle('dark');
-    const nowDark = root.classList.contains('dark');
-    themeToggle.textContent = nowDark ? 'light_mode' : 'dark_mode';
-    localStorage.setItem('foundry-theme', nowDark ? 'dark' : 'light');
-  });
+  // Design switcher: Foundry Dark, Foundry Light, IDUN Retro, Paper MS.
+  const THEMES = {
+    dark: { label: 'Foundry Dark', swatch: '#8b5cf6' },
+    light: { label: 'Foundry Light', swatch: '#ffffff' },
+    retro: { label: 'IDUN Retro', swatch: '#00d68f' },
+    paper: { label: 'Paper MS', swatch: '#f6f3ec' }
+  };
+
+  function setTheme(theme, updateUrl) {
+    if (!THEMES[theme]) theme = 'dark';
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.classList.toggle('dark', theme === 'dark' || theme === 'retro');
+    try { localStorage.setItem('idun_theme', theme); } catch (e) {}
+    const meta = document.getElementById('theme-color');
+    if (meta) meta.setAttribute('content', theme === 'paper' ? '#f6f3ec' : theme === 'light' ? '#ffffff' : '#0e0e12');
+    document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.themeBtn === theme));
+    });
+    if (updateUrl !== false) {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set('theme', theme);
+        history.replaceState(null, '', url);
+      } catch (e) {}
+    }
+  }
+
+  function mountTheme() {
+    const mount = document.getElementById('theme-mount');
+    if (!mount) return;
+    const current = document.documentElement.dataset.theme || 'dark';
+    mount.innerHTML = '';
+    Object.keys(THEMES).forEach(function (key) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-btn';
+      btn.dataset.themeBtn = key;
+      btn.title = THEMES[key].label;
+      btn.setAttribute('aria-label', THEMES[key].label);
+      btn.setAttribute('aria-pressed', String(key === current));
+      btn.innerHTML = '<span class="theme-swatch" style="background:' + THEMES[key].swatch + '"></span>' +
+        '<span class="theme-label">' + THEMES[key].label.replace('Foundry ', '') + '</span>';
+      btn.addEventListener('click', function () { setTheme(key); });
+      mount.appendChild(btn);
+    });
+  }
+
+  mountTheme();
+  setTheme(document.documentElement.dataset.theme || 'dark', false);
 
   const EXAMPLES = [
     { label: "Nachhaltigkeit", text: "Fasse in einem Satz zusammen, was Contoso aktuell im Bereich Nachhaltigkeit kommuniziert." },
