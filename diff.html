@@ -130,6 +130,7 @@
 <!-- Phase 4.2: shared TraceViz component (same renderer as playground.html) -->
 <link rel="stylesheet" href="trace-viz.css"/>
 <script src="trace-viz.js"></script>
+<script src="offline-demo.js"></script>
 <script src="mode-toggle.js"></script>
 <script src="kiosk.js"></script>
 <script src="brand.js"></script>
@@ -183,7 +184,20 @@
     document.getElementById('run').disabled = true;
     document.getElementById('status').textContent = 'Läuft…';
     try {
-      const diff = await diffWithRetry(pa, pb, 3);
+      let diff = null;
+      if (window.IdunMode && IdunMode.current() === 'demo') {
+        if (!window.IdunOffline) throw new Error('Offline-Demo nicht verfügbar.');
+        diff = await IdunOffline.diff(pa, pb);
+      } else {
+        try {
+          diff = await diffWithRetry(pa, pb, 3);
+        } catch (e) {
+          const msg = e.message || String(e);
+          if (!/HTTP 405|HTTP 404|Failed to fetch|NetworkError/i.test(msg)) throw e;
+          if (!window.IdunOffline) throw e;
+          diff = await IdunOffline.diff(pa, pb);
+        }
+      }
       renderDiff(diff);
     } catch (e) {
       const msg = e.message || String(e);
@@ -224,7 +238,7 @@
           if (attempt < maxAttempts) { await new Promise(r => setTimeout(r, 800 * attempt)); continue; }
           throw new Error(lastErr);
         }
-        throw new Error(msg ? msg : `HTTP ${resp.status}`);
+        throw new Error(`HTTP ${resp.status}` + (msg ? ` — ${msg}` : ""));
       } catch (e) {
         if (/HTTP 50|HTTP 429|transient/i.test(e.message || "")) {
           lastErr = e.message;

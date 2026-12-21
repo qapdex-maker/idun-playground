@@ -207,6 +207,7 @@
 <!-- Reusable TraceViz component (shared with playground.html + diff.html) -->
 <link rel="stylesheet" href="trace-viz.css"/>
 <script src="trace-viz.js"></script>
+<script src="offline-demo.js"></script>
 <script src="mode-toggle.js"></script>
 <script src="kiosk.js"></script>
 <script src="brand.js"></script>
@@ -230,28 +231,43 @@
   let DEMOS = [];
   let busy = false;
 
-  async function loadExpo() {
-    try {
-      const resp = await fetch('/api/expo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      const data = await resp.json().catch(() => ({}));
-      DEMOS = (data.demos || []).filter(d => !d.error);
-      document.getElementById('demo-count').textContent = DEMOS.length;
-      sel.innerHTML = '<option value="">— Demo laden …</option>';
-      DEMOS.forEach((d, i) => {
+  function renderDemos(list, offline) {
+    DEMOS = (list || []).filter(d => !d.error);
+    document.getElementById('demo-count').textContent = DEMOS.length;
+    sel.innerHTML = '<option value="">— Demo laden …</option>';
+    DEMOS.forEach((d, i) => {
       const opt = document.createElement('option');
       opt.value = String(i);
-      // stash the (pack,key) on the element so the run can request a demo replay
-      opt.dataset.pack = d.pack;
-      opt.dataset.key = d.key;
+      opt.dataset.pack = d.pack || 'offline';
+      opt.dataset.key = d.key || '';
       opt.textContent = `${d.pack_title || d.pack} · ${d.title}`;
       sel.appendChild(opt);
-      });
-      if (!DEMOS.length) {
+    });
+    if (!DEMOS.length) {
       controlStatus.textContent = window.__t("Keine Demo-Prompts geladen (Prompt-Packs fehlen).", "No demo prompts loaded (prompt packs missing).");
-      }
-    } catch (e) {
-      controlStatus.textContent = window.__t("Expo-Daten nicht erreichbar.", "Expo data unreachable.");
+    } else if (offline) {
+      controlStatus.textContent = window.__t(`Offline-Demos: ${DEMOS.length} aufgezeichnete Läufe (kein Backend).`, `Offline demos: ${DEMOS.length} recorded runs (no backend).`);
     }
+  }
+
+  async function loadExpo() {
+    let data = null;
+    try {
+      const resp = await fetch('/api/expo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      if (resp.ok) data = await resp.json().catch(() => ({}));
+    } catch (e) {}
+    const backendDemos = ((data && data.demos) || []).filter(d => !d.error);
+    if (backendDemos.length) {
+      renderDemos(backendDemos, false);
+      return;
+    }
+    if (window.IdunOffline) {
+      try {
+        renderDemos(await IdunOffline.demos(), true);
+        return;
+      } catch (e) {}
+    }
+    renderDemos([], false);
   }
 
   function selectedDemo() {
@@ -362,6 +378,30 @@
     stageTrace.innerHTML = '<div class="text-[12px] text-foundry-muted italic">' + window.__t("Agent denkt… (Schritte erscheinen live)", "Agent thinking… (steps appear live)") + '</div>';
     stageAnswer.textContent = "";
     const t0 = performance.now();
+    const offline = (window.IdunMode && IdunMode.current() === 'demo') || d.pack === 'offline';
+    if (offline) {
+      try {
+        if (!window.IdunOffline) throw new Error('Offline-Demo nicht verfügbar.');
+        const res = await IdunOffline.replay(d.key, d.prompt);
+        const ms = Math.round(performance.now() - t0);
+        stageAnswer.textContent = res.answer || window.__t("(keine Antwort erhalten)", "(no answer received)");
+        stageAnswer.scrollTop = stageAnswer.scrollHeight;
+        stageAnswer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        stageTrace.innerHTML = '';
+        TraceViz.render(stageTrace, res.steps);
+        if (res.steps.length) TraceViz.markDone(stageTrace, res.steps.length - 1, res.steps[res.steps.length - 1]);
+        const n = res.steps ? res.steps.length : 0;
+        stageStatus.innerHTML = window.__t(`Antwort in ${ms} ms · ${n} Schritt${n > 1 ? 'e' : ''}`, `Answer in ${ms} ms · ${n} step${n > 1 ? 's' : ''}`) + ' · <span class="text-foundry-warn font-semibold">DEMO-REPLAY</span>';
+        controlStatus.textContent = `✓ „${d.title}" (Offline-Demo). Für Live-Ergebnis <code>idun login</code> ausführen.`;
+      } catch (e) {
+        stageStatus.textContent = window.__t("Fehler", "Error");
+        stageAnswer.textContent = window.__t("Offline-Demo fehlgeschlagen: ", "Offline demo failed: ") + e.message;
+        controlStatus.textContent = window.__t("Fehler: ", "Error: ") + e.message;
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
     try {
       const res = await streamWithRetry(d.prompt, demoKey, IdunMode.current() === 'demo');
       const ms = Math.round(performance.now() - t0);

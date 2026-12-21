@@ -286,6 +286,7 @@
 <!-- Phase 4.2: reusable TraceViz component (shared with diff.html + other agents) -->
 <link rel="stylesheet" href="trace-viz.css"/>
 <script src="trace-viz.js"></script>
+<script src="offline-demo.js"></script>
 <script src="mode-toggle.js"></script>
 <script src="kiosk.js"></script>
 <script src="brand.js"></script>
@@ -429,6 +430,27 @@
     TraceViz.render(traceEl, steps);
   }
   let busy = false;
+  let LAST_TRACE = null;
+  async function offlineChat(prompt, model) {
+    if (!window.IdunOffline) return false;
+    try {
+      const t = await IdunOffline.chat(prompt, model);
+      LAST_TRACE = t;
+      renderTrace(t.steps);
+      answerEl.textContent = t.answer;
+      answerEl.scrollTop = answerEl.scrollHeight;
+      statusEl.innerHTML = '<span class="text-foundry-warn font-semibold">Offline-Demo</span> — aufgezeichneter Trace (kein Backend). · DEMO-REPLAY';
+      latencyEl.textContent = '—';
+      hideRetry();
+      exportBtn.classList.remove('hidden');
+      logEvent(`OK: offline demo ${t.key} (${t.steps.length} steps)`, "ok");
+      return true;
+    } catch (e) {
+      statusEl.textContent = 'Offline-Demo nicht verfügbar: ' + e.message;
+      logEvent(`ERR: offline demo ${e.message}`, "error");
+      return false;
+    }
+  }
   // SSE-style streaming: read the router's chunked /api/chat/stream response
   // and render steps + answer as they arrive. On the final `done` event we
   // fully (re)render the trace from ev.steps so no step is ever missed, then
@@ -509,21 +531,39 @@
     traceEl.innerHTML = '<div class="text-[12px] text-foundry-muted italic">' + window.__t("Agent denkt… (Schritte erscheinen live)", "Agent thinking… (steps appear live)") + '</div>';
     logEvent(`EVENT: prompt -> ${model} (${prompt.slice(0,48)}${prompt.length>48?'…':''})`, "event");
     const t0 = performance.now();
+    LAST_TRACE = null;
+    const offlineMode = !!(window.IdunMode && IdunMode.current() === 'demo');
     try {
-      // Prefer streaming; fall back to plain /api/chat if the router has no SSE route
-      await streamPrompt(prompt, model);
-      const ms = Math.round(performance.now() - t0);
-      statusEl.textContent = window.__t("Antwort (Stream) von " + model + " in " + ms + " ms.", "Streamed answer from " + model + " in " + ms + " ms.");
-      latencyEl.textContent = ms + " ms";
-      logEvent(`OK: ${model} -> stream (${ms} ms)`, "ok");
-      hideRetry();
-      exportBtn.classList.remove('hidden');
+      if (offlineMode) {
+        const ok = await offlineChat(prompt, model);
+        if (ok) {
+          statusEl.textContent = 'Offline-Demo — aufgezeichneter Trace (kein Backend).';
+          latencyEl.textContent = '—';
+          logEvent(`OK: ${model} -> offline demo`, "ok");
+          hideRetry();
+          exportBtn.classList.remove('hidden');
+        } else {
+          statusEl.textContent = 'Offline-Demo nicht verfügbar.';
+        }
+      } else {
+        // Prefer streaming; fall back to plain /api/chat if the router has no SSE route
+        await streamPrompt(prompt, model);
+        const ms = Math.round(performance.now() - t0);
+        statusEl.textContent = window.__t("Antwort (Stream) von " + model + " in " + ms + " ms.", "Streamed answer from " + model + " in " + ms + " ms.");
+        latencyEl.textContent = ms + " ms";
+        logEvent(`OK: ${model} -> stream (${ms} ms)`, "ok");
+        hideRetry();
+        exportBtn.classList.remove('hidden');
+      }
     } catch (streamErr) {
       // fall back to non-streaming chat endpoint
+      let backendOk = false;
+      let offlineHint = /HTTP 405|HTTP 404|Failed to fetch|NetworkError/i.test(String(streamErr && streamErr.message || ""));
       try {
         const resp = await fetch('/api/chat', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ model, messages:[{role:'user',content:prompt}] }) });
         const ms = Math.round(performance.now() - t0);
         if (!resp.ok) {
+          offlineHint = offlineHint || (resp.status === 405 || resp.status === 404);
           const err = await resp.json().catch(()=>({}));
           let msg = err.error;
           if (typeof msg === "object" && msg !== null) msg = JSON.stringify(msg);
@@ -533,6 +573,7 @@
           logEvent(`ERR: ${model} -> HTTP ${resp.status} (${ms} ms) ${msg}`, "error");
           if (resp.status === 400 || resp.status === 429) { logEvent(`WARN: transient ${resp.status} from Foundry — retry recommended.`, "warn"); showRetry(); }
         } else {
+          backendOk = true;
           const data = await resp.json();
           answerEl.textContent = (data.choices && data.choices[0] && data.choices[0].message.content) || JSON.stringify(data);
           if (Array.isArray(data.steps)) renderTrace(data.steps);
@@ -543,9 +584,20 @@
           exportBtn.classList.remove('hidden');
         }
       } catch (e) {
+        offlineHint = true;
         answerEl.textContent = "Verbindungsfehler: " + e.message;
         statusEl.textContent = window.__t("Router nicht erreichbar?", "Router unreachable?");
         logEvent(`ERR: ${model} -> ${e.message}`, "error");
+      }
+      if (!backendOk && offlineHint) {
+        const ok = await offlineChat(prompt, model);
+        if (ok) {
+          statusEl.textContent = 'Offline-Demo — aufgezeichneter Trace (kein Backend).';
+          latencyEl.textContent = '—';
+          logEvent(`OK: ${model} -> offline fallback`, "ok");
+          hideRetry();
+          exportBtn.classList.remove('hidden');
+        }
       }
     }
     busy = false; sendBtn.disabled = false; sendIcon.textContent="send"; sendLabel.textContent=window.__t("Senden", "Send");
@@ -619,7 +671,22 @@
   }
 
   loadPacks();
+  function downloadFile(name, text) {
+    const blob = new Blob([text], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
   exportBtn.onclick = async () => {
+    if (LAST_TRACE) {
+      downloadFile('idun-trajectory.md', IdunOffline.mdTrace(LAST_TRACE));
+      statusEl.textContent = 'Export (md) fertig — Offline-Demo.';
+      logEvent('OK: offline export', 'ok');
+      return;
+    }
     const prompt = document.getElementById('prompt').value.trim();
     if (!prompt) { statusEl.textContent = "Nichts zu exportieren — zuerst Prompt senden."; return; }
     statusEl.textContent = "Exportiere Trajectory …";
