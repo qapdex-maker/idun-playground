@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recherche: Microsoft Foundry &amp; AI 2027 — Idun</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --surface: #fffdf8;
+    --surface-2: #fbf8ef;
+    --border: #d8d2c4;
+    --ink: #1e2521;
+    --muted: #5f665e;
+    --blue: #0b6bcb;
+    --purple: #7a3fb0;
+    --green: #107c10;
+    --warn: #b33a00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 Inter, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); }
+  a:hover { color: var(--purple); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 0 22px; border-bottom: 1px solid var(--border);
+  }
+  .brandline { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mark {
+    width: 28px; height: 28px; border-radius: 6px; flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+  }
+  .brandtext { display: flex; flex-direction: column; line-height: 1.15; }
+  .brandtitle { font-weight: 700; font-size: 13px; letter-spacing: .02em; }
+  .brandsub { color: var(--muted); font-size: 11px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--border); border-radius: 999px;
+    background: var(--surface); color: var(--ink);
+    padding: 7px 11px; text-decoration: none; font-size: 12px; font-weight: 700;
+  }
+  .back:hover { border-color: var(--purple); color: var(--purple); }
+  .hero { padding: 34px 0 26px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--purple); font-size: 11px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px, 5vw, 58px); line-height: 1.02;
+    letter-spacing: -.02em; margin: 12px 0 14px; max-width: 900px;
+  }
+  .lede { max-width: 860px; color: var(--muted); font-size: 17px; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 16px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 22px 0 30px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+    padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.04);
+  }
+  .card h2 { margin: 0 0 8px; font-size: 15px; }
+  .card p, .card li { color: var(--muted); font-size: 13px; }
+  .card ul { margin: 8px 0 0 16px; padding: 0; }
+  .card li { margin: 4px 0; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 3px 8px; font-size: 10px; font-weight: 800;
+    letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
+  }
+  .tag.ga { color: #0b5a10; border-color: #9bcf9b; background: #eaf6ea; }
+  .tag.preview { color: #7a4400; border-color: #e3c18b; background: #fff4e2; }
+  .tag.deadline { color: #8f2a00; border-color: #e6a58f; background: #fff0ea; }
+  section { margin: 34px 0; }
+  h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(24px, 3vw, 34px); line-height: 1.12; margin: 0 0 8px;
+  }
+  .sectionlede { color: var(--muted); max-width: 900px; margin: 0 0 16px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); }
+  th, td { text-align: left; vertical-align: top; padding: 11px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  th { background: var(--surface-2); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td code, code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+  .note {
+    border-left: 3px solid var(--blue); background: var(--surface);
+    padding: 12px 14px; border-radius: 0 6px 6px 0; color: var(--muted); font-size: 13px;
+  }
+  .warn { border-left-color: #d83b01; }
+  .sources { columns: 2; column-gap: 24px; }
+  .sources li { break-inside: avoid; margin: 0 0 9px; font-size: 13px; }
+  .sources a { text-decoration: none; border-bottom: 1px solid currentColor; }
+  .footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px; }
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .sources { columns: 1; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    tr { border: 1px solid var(--border); border-radius: 6px; margin: 10px 0; padding: 8px; }
+    td { border: 0; padding: 5px 0; }
+    td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brandline">
+      <div class="mark" aria-hidden="true"></div>
+      <div class="brandtext">
+        <span class="brandtitle">IDUN · FOUNDRY RESEARCH</span>
+        <span class="brandsub">Contoso Expo 2027 · Recherchestand 20.12.2026</span>
+      </div>
+    </div>
+    <a class="back" href="../expo.html?v=offline1">← Zurück zur Expo</a>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Research · Foundry &amp; AI</div>
+    <h1>Was 2027 im Foundry-Bereich und in der KI wichtig wird</h1>
+    <p class="lede">Eine Recherche zu Ignite 2026, den Microsoft-Docs und den entfernten Terminen 2027. Ziel: Den Booth, die Demos und die Produktentscheidungen auf einen gemeinsamen Nenner bringen — ohne Preview- oder Q1-2027-Schätzungen als faktische Produktzusagen zu behandeln.</p>
+    <div class="meta">Stand: 20. Dezember 2026 · Quellen abgerufen am 20. Dezember 2026 · Version: Research 1.0</div>
+  </header>
+
+  <div class="grid">
+    <article class="card">
+      <span class="tag ga">Kurzfassung</span>
+      <h2>Operate statt nur bauen</h2>
+      <p>2027 dreht sich stark um Betrieb: Evaluation, kontinuierliche Verbesserung, Kosten, Governance und der Übergang von Preview in den Produktlebenzyklus.</p>
+    </article>
+    <article class="card">
+      <span class="tag deadline">Harte Termine</span>
+      <h2>Zwei Support-Endes</h2>
+      <p>Classic Agents v1 am 31.03.2027 und Prompt Flow am 20.04.2027. Das ist der dringendste Grund, neue Builds direkt auf Agents v2 / Agent Framework zu setzen.</p>
+    </article>
+    <article class="card">
+      <span class="tag preview">Preview + Q1 2027</span>
+      <h2>Viele Reifegrade</h2>
+      <p>Voice, Browser, BYO Weights, LoRA, AKS und Programmed Training sind Preview; Document Intelligence-Features sind für Q1 2027 als GA geplant. Der Status muss immer im aktuellen Doc geprüft werden.</p>
+    </article>
+  </div>
+
+  <section id="deadlines">
+    <h2>Harte Termine 2027</h2>
+    <p class="sectionlede">Diese Daten sind keine Prognosen, sondern Support-/Migrationstermine. Sie prägen den Aufbau neuer Agenten und die Roadmap bestehender Workloads.</p>
+    <table>
+      <thead><tr><th style="width:150px">Datum</th><th style="width:240px">Was endet / was kommt</th><th>Konsequenz</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>31.03.2027</strong></td>
+          <td>Agents (classic) v1 / Threads &amp; Runs</td>
+          <td>Auf Agents v2 oder die Responses API migrieren; neue Builds direkt v2/Responses nutzen. Migration Guide und Tool-Unterschiede prüfen.</td>
+        </tr>
+        <tr>
+          <td><strong>20.04.2027</strong></td>
+          <td>Prompt Flow in Foundry und Azure Machine Learning</td>
+          <td>Auf Microsoft Agent Framework migrieren. Prompt Flow ist für Neuentwicklung nicht mehr empfohlen; Runtime-/Container-Images bekommen danach keine Updates mehr.</td>
+        </tr>
+        <tr>
+          <td><strong>Q1 2027 (geschätzt)</strong></td>
+          <td>Document Intelligence / Content Understanding: unified prebuilt, agentic mode, Advanced Contextualization, synchrones Read &amp; Layout, Signature detection</td>
+          <td>Vor Produktion die aktuelle GA-/Preview-Angabe im Doc prüfen; Q1 ist eine Schätzung, kein garantierter Termin.</td>
+        </tr>
+        <tr>
+          <td><strong>2027 (Bericht)</strong></td>
+          <td>Maia 300-Ausrollung und GPT-6-Astra-Limited-Access</td>
+          <td>Als Roadmap-Input behandeln, nicht als verfügbare Produktvorgabe. Vor Annahmen mit Plattform-/Regionen-Docs abgleichen.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note warn" style="margin-top:14px"><strong>Wichtig:</strong> Der 31.03.2027- und der 20.04.2027-Termin sind Microsoft-Support-/Migrationstermine. Preview-Funktionen und Q1-2027-Zeitpläne können sich verschieben; die Learn-Docs sind die verbindliche aktuelle Quelle.</div>
+  </section>
+
+  <section id="ignite">
+    <h2>Ignite 2026: Was GA ist und was Preview bleibt</h2>
+    <p class="sectionlede">Die Ignite-2026-Architektur ist stark im „continuous improvement“-Loop: verstehen, messen, optimieren, validieren. Der Unterschied liegt im Reifegrad — und genau darin entscheidet sich, was man produktiv verwenden darf.</p>
+    <table>
+      <thead><tr><th style="width:220px">Bereich</th><th style="width:150px">Status</th><th>Kernpunkte</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Continuous Improvement</strong></td>
+          <td><span class="tag ga">GA + Preview</span></td>
+          <td>Insights und Multi-Turn-Evaluation sind GA. Human Annotation, Rubrik-Evaluatoren und der neue Insights→Agent-Optimizer-Pfad sind Preview. Agent Optimizer selbst ist seit Oktober 2026 GA; Skill-/Cost-Optimierung laufen Preview.</td>
+        </tr>
+        <tr>
+          <td><strong>Agents / Agent Service</strong></td>
+          <td><span class="tag ga">GA + Preview</span></td>
+          <td>Voice agents, externe Agenten-Registrierung, Hosted-Agent-Egress-Controls und A2A sind GA. Autonome Agenten, Browser-Automation-Erweiterungen und Foundry on AKS sind Preview/Limited Preview.</td>
+        </tr>
+        <tr>
+          <td><strong>Models / Infrastruktur</strong></td>
+          <td><span class="tag ga">GA + Preview</span></td>
+          <td>Microsoft-Decision-1.1 und Managed Compute sind GA. Model Router Auto, MAI-Image-Modelle, MAI-Code-2-Flash, fal-Video-Modelle und Baseten sind Preview. Programmed Training ist Public Preview.</td>
+        </tr>
+        <tr>
+          <td><strong>Enterprise Context / IQ</strong></td>
+          <td><span class="tag ga">GA + Preview</span></td>
+          <td>Microsoft IQ und Foundry IQ mit SharePoint-Knowledge-Source sind GA. Knowledge Graphs und Microsoft-Retriever-1 sind Public Preview.</td>
+        </tr>
+        <tr>
+          <td><strong>Governance / Cost / Betrieb</strong></td>
+          <td><span class="tag preview">Preview</span></td>
+          <td>Fleet, Operations und Cost Controls sind Public Preview; Guardrails mit Custom Rules sind Private Preview. Für Produktion vorher Service-Termine und Reifegrad prüfen.</td>
+        </tr>
+        <tr>
+          <td><strong>Developer Tools</strong></td>
+          <td><span class="tag ga">GA</span></td>
+          <td>Foundry Dev Pack und Foundry CLI (<code>azd ai</code>) sind GA. Agent Framework 1.0 ist seit 3.04.2026 GA und ersetzt Prompt Flow als Richtung für Neuentwicklung.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="outlook">
+    <h2>2027: Was dazu kommt</h2>
+    <div class="grid">
+      <article class="card">
+        <h2>Dokumente &amp; Bilder</h2>
+        <p>Di vereinigte Document Intelligence/Content-Understanding-Überführung ist im Aufbau. Agentic mode, Advanced Contextualization, synchrones Read/Layout und Signature detection sind für Q1 2027 als GA geplant; GPT-image-2.6 Flare/Sunburst und GPT-6.3 Astra sind bereits Dezember 2026 gestartet.</p>
+      </article>
+      <article class="card">
+        <h2>Offene Gewichte &amp; eigene Infrastruktur</h2>
+        <p>Managed Compute ist GA für Open Models; BYO Weights, LoRA-Adapter und Foundry on AKS sind Preview. Das macht Residenz, Kosten und Latenz zu ersten Entscheidungen — nicht nur die Modellwahl.</p>
+      </article>
+      <article class="card">
+        <h2>Agenten im Betrieb</h2>
+        <p>Voice, Browser und Agent-zu-Agent erweitern die Aktionsoberfläche. Fleet/Operations, Cost Controls, Agent-Identität und Guardrails werden wichtiger als die nächste einzelne Funktionspreview.</p>
+      </article>
+      <article class="card">
+        <h2>Daten, Kontext &amp; Governance</h2>
+        <p>Foundry IQ/Microsoft IQ, Knowledge Graphs und Retriever-1 verbinden Agenten mit organisiertem Kontext. Governance verschiebt sich von Einzelentscheidungen zu Identität, Policy und Lebenszyklus.</p>
+      </article>
+      <article class="card">
+        <h2>Training &amp; Feinabstimmung</h2>
+        <p>Programmed Training (Public Preview) erlaubt eigene Python-/RL-Loops, während Foundry die GPU-Compute verwaltet. LoRA-Adapter und BYO Weights erweitern die Anpassungsoptionen.</p>
+      </article>
+      <article class="card">
+        <h2>2027 als Betriebsjahr</h2>
+        <p>Die entscheidende Frage ist nicht, wie viele Agenten möglich sind, sondern wie gut sie evalutiert, gekosten, gesteuert und migriert werden. Der Booth sollte genau diesen Betriebsalltag zeigen.</p>
+      </article>
+    </div>
+    <div class="note" style="margin-top:16px"><strong>Berichtete, nicht bestätigte Roadmap-Items:</strong> Maia 300-Ausrollung ab 2027, GPT-6-Astra im Limited Access Program und ein Agent-Registry-Wachstum im Bereich von 50 Mio. Agenten werden in Berichten/Analysen erwähnt. Diese Punkte hier als Hinweise behandeln, nicht als bestätigte Produktversionen.</div>
+  </section>
+
+  <section id="booth">
+    <h2>Was das für den Booth und die Demos bedeutet</h2>
+    <ul>
+      <li><strong>Trace-first:</strong> Die Bühne zeigt Tool-Schritte und Antworten; das ist der direkte Einstieg in Evaluation und Debugging.</li>
+      <li><strong>2027-Linse:</strong> Jede Demo sollte auch die Frage stellen: Wie messen, wie kosten, wie günstig, wie kontrollierbar?</li>
+      <li><strong>Migration sichtbar machen:</strong> Agents v1/Prompt Flow sind historisch; neue Builds gehören zu Agents v2/Responses und Agent Framework.</li>
+      <li><strong>Design als Kommunikation:</strong> Dark/Light/Retro/Paper machen den Booth auditierbar und passend für Tisch, Lehrhaus und Screenshot.</li>
+      <li><strong>Interaktion:</strong> Stationen, Filter, Detailfaltungen und ein Theme-Switcher reduzieren die Erklärungslast am Stand.</li>
+    </ul>
+  </section>
+
+  <section id="sources">
+    <h2>Quellen</h2>
+    <ul class="sources">
+      <li><a href="https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/" target="_blank" rel="noopener">What’s new in Microsoft Foundry | Ignite 2026 (Foundry Blog)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank" rel="noopener">Agents in Microsoft Foundry (Microsoft Learn)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview" target="_blank" rel="noopener">Overview of Microsoft Foundry Models (Microsoft Learn)</a></li>
+      <li><a href="https://learn.microsoft.com/azure/foundry-classic/agents/whats-new" target="_blank" rel="noopener">What’s new in Foundry Agent Service (classic) — Retirement 31.03.2027</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/migrate-prompt-flow-to-agent-framework?view=azureml-api-2" target="_blank" rel="noopener">Migrate from Prompt Flow to Microsoft Agent Framework — Retirement 20.04.2027</a></li>
+      <li><a href="https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/" target="_blank" rel="noopener">Trusted agents need trusted content: Document Intelligence / Content Understanding</a></li>
+      <li><a href="https://tech.hub.ms/ai/timeline?kinds=announced,preview,ga,launch,release&future=show" target="_blank" rel="noopener">Tech Hub AI Timeline — 2026/2027</a></li>
+      <li><a href="https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1" target="_blank" rel="noopener">Microsoft FY2027 Q1 Earnings — Foundry-Kennzahlen</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/model-router-agents" target="_blank" rel="noopener">Model Router (Microsoft Learn)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview" target="_blank" rel="noopener">Agent Optimizer (Microsoft Learn)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/agent-framework/overview/" target="_blank" rel="noopener">Microsoft Agent Framework (Docs)</a></li>
+      <li><a href="foundry-2027.md">Detaillierte Recherche-Notiz (Markdown)</a></li>
+    </ul>
+  </section>
+
+  <section id="method">
+    <h2>Methode und Grenzen</h2>
+    <p>Die Notiz basiert auf dem Ignite-2026-What’s-New, den Microsoft-Learn-Docs, dem Document-Intelligence-Blog, der Tech-Hub-Timeline und den Microsoft-Gewinnunterlagen. Statusbezeichnungen (GA, Public Preview, Private Preview, Limited Preview) sind so übernommen, wie sie in diesen Quellen stehen. Q1-2027-Angaben sind ausdrücklich Schätzungen. Berichte über Maia 300, GPT-6-Astra-Limited-Access oder Agent-Registry-Zahlen sind als Bericht markiert, nicht als bestätigte Produktversionen.</p>
+    <p>Die Auswahl ist auf den Booth und die wichtigsten 2027-Entscheidungen zugeschnitten; sie ist nicht als vollständiges Modellkatalog-Archiv gedacht. Für die verbindliche aktuelle Spezifikation gilt immer der jeweils aktuelle Microsoft-Learn-Artikel. Preview- und GA-Status können sich zwischen Recherche und Demo ändern.</p>
+  </section>
+
+  <div class="footer">
+    IDUN · Contoso Expo 2027 · Recherche 2027 · <a href="../expo.html?v=offline1">Zurück zur Bühne</a>
+  </div>
+</div>
+</body>
+</html>

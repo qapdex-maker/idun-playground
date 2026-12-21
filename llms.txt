@@ -8,6 +8,7 @@
 - [README](README.md) — run, files, architecture
 - [ROADMAP](ROADMAP.md) — status quo + phases 2-4
 - [Playground doc](docs/playground.md) — Microsoft Learn-style how-to
+- [Foundry & AI 2027 research](research/foundry-2027.html) — Ignite 2026 GA/Preview, 2027 migration deadlines and Q1-2027 estimates
 
 ## What it is
 

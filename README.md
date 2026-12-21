@@ -67,6 +67,11 @@ network and **never** errors out — it replays a recorded trace (model
 `demo-replay`, full steps). The UI labels it `DEMO-REPLAY`. This keeps the tool
 open to everyone, including users with no Foundry account.
 
+## 2027 Research
+
+- [Foundry & AI 2027 — research page](research/foundry-2027.html) — Ignite 2026 GA/Preview overview, the 31.03.2027 and 20.04.2027 migration deadlines, Q1-2027 estimates and source list.
+- [Research note (Markdown)](research/foundry-2027.md) — the same research as a maintainer-facing note.
+
 ## Tenant-agnostic (hard rule)
 
 The playground and SDK ship **no bundled tenant or resource**. Live calls
